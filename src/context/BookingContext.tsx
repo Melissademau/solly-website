@@ -18,7 +18,7 @@ export type EventType =
   | "Autre événement"
   | (string & {});
 
-export type ExperienceId = 'mini-pancakes' | 'croffles' | 'cake-bar' | 'barbe-a-papa' | 'boissons' | 'mini-croissants' | 'charcuterie';
+export type ExperienceId = 'mini-pancakes' | 'croffles' | 'cake-bar' | 'barbe-a-papa' | 'boissons' | 'mini-croissants' | 'mini-pizza' | 'salades' | 'glaces' | 'charcuterie';
 
 export function getExperienceLabel(id: ExperienceId | string): string {
   switch (id) {
@@ -34,6 +34,12 @@ export function getExperienceLabel(id: ExperienceId | string): string {
       return 'Bar à boissons';
     case 'mini-croissants':
       return 'Mini croissants';
+    case 'mini-pizza':
+      return 'Chariot à mini pizza';
+    case 'salades':
+      return 'Bar à salades';
+    case 'glaces':
+      return 'Bar à glaces';
     case 'charcuterie':
       return 'Charcuterie';
     default:
@@ -133,7 +139,7 @@ export const calculateMinimumBudget = (
   guestCount: number | '' | undefined,
   selectedExperiences?: ExperienceId[]
 ): number => {
-  const count = typeof guestCount === 'number' && !isNaN(guestCount) && guestCount > 0 ? guestCount : 20;
+  const count = typeof guestCount === 'number' && !isNaN(guestCount) && guestCount > 0 ? guestCount : 10;
   const base = Math.max(80000, count * 4000);
   if (!selectedExperiences || selectedExperiences.length <= 1) {
     return base;
@@ -161,7 +167,7 @@ const initialFormData: BookingFormData = {
   eventDate: '',
   eventTime: '',
   eventType: '',
-  guestCount: 20,
+  guestCount: 10,
   address: '',
   budgetMinimum: 80000,
   budgetDesired: 80000,
@@ -308,9 +314,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         ? formData.selectedExperiences.map((id) => getExperienceLabel(id)).join(', ')
         : 'À définir ensemble';
 
-    const minBudget = calculateMinimumBudget(formData.guestCount);
-    const chosenBudget = Math.max(minBudget, formData.budgetDesired || minBudget);
-
     const phoneWithCountry = formData.countryCode
       ? `${formData.countryCode} ${formData.phone}`.trim()
       : formData.phone;
@@ -318,7 +321,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     let text = `Bonjour Solly ! ✨ Je souhaite échanger sur ma demande d'événement.\n\n` +
       `🎉 Type d'événement : ${formData.eventType || 'À préciser'}\n` +
       `📅 Date : ${formData.eventDate || 'À définir'} ${formData.eventTime ? `à ${formData.eventTime}` : ''}\n` +
-      `👥 Invités : ${formData.guestCount || 20} personnes\n` +
+      `👥 Invités : ${formData.guestCount || 10} personnes\n` +
       `📍 Lieu : ${formData.address || 'Dakar'}\n\n` +
       `🍰 Expériences souhaitées :\n• ${experiencesList}\n\n`;
 
@@ -332,8 +335,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       text += `🎨 Personnalisation : À définir ensemble\n`;
     }
 
-    text += `\n💰 Budget envisagé : ${formatPriceFCFA(chosenBudget)}\n` +
-      `📌 (Budget minimum pour ${formData.guestCount || 20} pers. : ${formatPriceFCFA(minBudget)})\n\n` +
+    text += `\n🚚 Les frais de déplacement sont facturés séparément et varient selon le lieu de l’événement.\n💬 Devis et disponibilité à confirmer par l’équipe Solly.\n\n` +
       `👤 Contact :\n` +
       `• Nom : ${formData.firstName || ''} ${formData.lastName || ''}\n` +
       `• Téléphone (WhatsApp) : ${phoneWithCountry || 'Non renseigné'}\n`;
