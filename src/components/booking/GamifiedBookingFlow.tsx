@@ -100,7 +100,31 @@ const EXPERIENCES_CATALOG = [
     priceInfo: 'Principal ou +1 000 FCFA',
     image: '/images/cake-bar/cake-bar-two-cakes.jpg',
   },
-];
+
+  {
+    id: 'barbe-a-papa' as ExperienceId,
+    title: 'Barbe à papa',
+    subtitle: 'Barbes à papa confectionnées devant vos invités',
+    tag: 'Animation sucrée',
+    priceInfo: 'Sur devis',
+    image: null,
+  },
+  {
+    id: 'boissons' as ExperienceId,
+    title: 'Bar à boissons',
+    subtitle: 'Boissons fraîches et jus pour votre événement',
+    tag: 'Pause fraîcheur',
+    priceInfo: 'Sur devis',
+    image: '/images/solly-assets/03-boissons/boissons-trio.webp',
+  },
+  {
+    id: 'mini-croissants' as ExperienceId,
+    title: 'Mini croissants',
+    subtitle: 'Petites bouchées feuilletées pour vos invités',
+    tag: 'Mini gourmandises',
+    priceInfo: 'Sur devis',
+    image: null,
+  },];
 
 const BUDGET_PRESETS = [80000, 100000, 150000, 200000, 300000, 500000, 1000000];
 
@@ -415,7 +439,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
 
               {/* Headline */}
               <div className="space-y-1.5">
-                <h2 className="text-2xl sm:text-3xl font-display font-black text-solly-pink tracking-tight leading-tight">
+                <h2 className="text-2xl sm:text-3xl font-display font-semibold text-solly-pink tracking-tight leading-tight">
                   Votre demande est bien envoyée
                 </h2>
                 <p className="text-xs sm:text-sm text-solly-charcoal/90 font-semibold leading-relaxed">
@@ -479,7 +503,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                   <span className="font-bold text-solly-charcoal uppercase text-[10px] tracking-wider">
                     Budget envisagé
                   </span>
-                  <span className="font-display font-black text-base text-solly-pink">
+                  <span className="font-display font-semibold text-base text-solly-pink">
                     {formatPriceFCFA(formData.budgetDesired || formData.budgetMinimum || 80000)}
                   </span>
                 </div>
@@ -745,7 +769,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                             }));
                             setErrors((prev) => ({ ...prev, guestCount: '' }));
                           }}
-                          className="w-16 text-center font-display font-black text-xl text-solly-charcoal bg-transparent focus:outline-none"
+                          className="w-16 text-center font-display font-semibold text-xl text-solly-charcoal bg-transparent focus:outline-none"
                         />
 
                         <motion.button
@@ -847,17 +871,21 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                         >
                           {/* Image Banner */}
                           <div className="relative aspect-[16/10] w-full overflow-hidden bg-solly-cream">
-                            <Image
-                              src={exp.image}
-                              alt={exp.title}
-                              fill
-                              sizes="(max-width: 640px) 100vw, 300px"
-                              className="object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
+                            {exp.image ? (
+                              <Image
+                                src={exp.image}
+                                alt={exp.title}
+                                fill
+                                sizes="(max-width: 640px) 100vw, 300px"
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center bg-[#F9F4F2] text-xs text-[#8F8084]">Photo à venir</div>
+                            )}
 
                             {/* Tag badge */}
                             <div className="absolute top-2.5 left-2.5">
-                              <span className="bg-white/95 backdrop-blur-xs text-solly-charcoal text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-2xs">
+                              <span className="bg-white/95 backdrop-blur-xs text-solly-charcoal text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-2xs">
                                 {exp.tag}
                               </span>
                             </div>
@@ -1129,7 +1157,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                       <span className="text-xs font-bold text-solly-charcoal">
                         Budget envisagé pour {effectiveGuests} invités :
                       </span>
-                      <span className="text-2xl sm:text-3xl font-display font-black text-solly-pink">
+                      <span className="text-2xl sm:text-3xl font-display font-semibold text-solly-pink">
                         {formatPriceFCFA(formData.budgetDesired || dynamicMinBudget)}
                         {formData.budgetDesired >= 1000000 && '+'}
                       </span>
@@ -1342,7 +1370,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
 
                     <div className="flex justify-between items-baseline pt-2 border-t border-solly-pink/20">
                       <span className="font-bold text-solly-charcoal">Budget envisagé :</span>
-                      <span className="font-display font-black text-base text-solly-pink">
+                      <span className="font-display font-semibold text-base text-solly-pink">
                         {formatPriceFCFA(formData.budgetDesired || dynamicMinBudget)}
                         {formData.budgetDesired >= 1000000 && '+'}
                       </span>
