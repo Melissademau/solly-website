@@ -1,511 +1,133 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { SollyImage } from '@/components/ui/SollyImage';
-import { Sparkle, BurstDoodle, ScallopEdge } from '@/components/ui/Doodles';
-import { SollyCtaBanner } from '@/components/ui/SollyCtaBanner';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Check, Clock3, Users, Sparkles } from 'lucide-react';
 import { useBooking } from '@/context/BookingContext';
 
-const CAKE_ASSETS = {
-  hero: {
-    src: '/images/solly-assets/02-cake-bar/gateau-noah.jpg',
-    alt: 'Gâteau personnalisé Noah avec guimauves, dinosaures et gobelet Solly',
-  },
-  packageSolly: {
-    src: '/images/cake-bar/cake-bar-two-cakes.jpg',
-    alt: 'Deux gâteaux individuels Solly garnis de fruits frais et chantilly avec drapeaux Solly',
-  },
-};
-
-const CHARCUTERIE_ASSETS = {
-  hero: {
-    src: '/images/solly-assets/04-charcuterie/aperitif-gourmand.png',
-    alt: 'Grand apéritif gourmand Solly avec cornets et pots salés',
-  },
-};
-
-const FAQ_ITEMS = [
+const services = [
   {
-    question: 'Combien d’invités minimum pour une prestation Solly ?',
-    answer:
-      'Notre formule de base commence à partir de 20 invités (80 000 FCFA). Nous nous déplaçons pour des événements privés et d’entreprise de 20 à plusieurs centaines de personnes.',
+    id: 'mini-pancakes',
+    number: '01',
+    title: 'Mini Pancakes Bar',
+    tag: 'Préparés en live',
+    description: 'De petites bouchées moelleuses préparées devant vos invités, à savourer avec nos sauces et toppings gourmands.',
+    image: '/images/mini-pancakes/pancakes-preview.webp',
+    alt: 'Mini pancakes et garnitures Solly',
+    features: ['Préparation et service par notre équipe', 'Sauces et toppings à composer', 'Présentation adaptée à votre événement'],
   },
   {
-    question: 'Comment mes invités sont-ils servis le jour de l’événement ?',
-    answer:
-      'Notre équipe arrive avec le chariot Solly équipé, installe le stand et assure le service en direct. Chaque invité choisit ses garnitures préférées pour une dégustation minute personnalisée.',
+    id: 'croffles',
+    number: '02',
+    title: 'Croffles Bar',
+    tag: 'Croustillants & gourmands',
+    description: 'Le mariage gourmand du croissant et de la gaufre : une douceur dorée, caramélisée et servie avec nos accompagnements.',
+    image: '/images/croffles/croffle-preview.webp',
+    alt: 'Croffles gourmands Solly',
+    features: ['Service assuré par notre équipe', 'Sauces et toppings selon la formule', 'Une pause gourmande pour vos convives'],
   },
   {
-    question: 'Peut-on combiner plusieurs bars lors d’un même événement ?',
-    answer:
-      'Oui ! Vous pouvez choisir un bar principal inclus dans votre forfait (Mini Pancakes, Croffles, Cake Bar ou Charcuterie) et ajouter un ou plusieurs bars complémentaires pour varier les plaisirs salés et sucrés.',
-  },
-  {
-    question: 'Le chariot peut-il être personnalisé à notre thème ou marque ?',
-    answer:
-      'Absolument. Nous proposons des façades interchangeables imprimées au prénom de l’enfant, au thème de la fête ou au logo de votre entreprise, ainsi que des supports et emballages assortis.',
-  },
-  {
-    question: 'Comment se passe la réservation et le paiement ?',
-    answer:
-      'Vous envoyez votre demande sur le site en indiquant vos envies et votre budget. Notre équipe vous contacte sur WhatsApp pour confirmer les disponibilités. Un acompte de 70% bloque définitivement votre date, et le solde de 30% est réglé à J-2 de la prestation.',
+    id: 'cake-bar',
+    number: '03',
+    title: 'Cake Bar',
+    tag: 'À personnaliser',
+    description: 'Une expérience ludique et gourmande autour de bouchées sucrées et de garnitures à choisir.',
+    image: '/images/solly-assets/01-accueil/cake-bar-preview.png',
+    alt: 'Cake Bar Solly',
+    features: ['Présentation soignée', 'Choix de sauces et de toppings', 'Service et accompagnement par notre équipe'],
   },
 ];
 
 export default function ExperiencesPage() {
   const { openBooking } = useBooking();
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-
-  const handleAddToBooking = (experienceName?: string) => {
-    openBooking(experienceName || 'Cake Bar');
-  };
 
   return (
-    <div className="flex flex-col min-h-screen bg-solly-cream">
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-24 pb-6 sm:pt-32 sm:pb-8 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-            {/* Left Column: Copy & Action */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-5 xl:col-span-5 flex flex-col items-start text-left z-10"
-            >
-              {/* Category Eyebrow */}
-              <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-solly-charcoal/90 mb-4">
-                Expériences gourmandes & bars à thème à Dakar
-              </p>
-
-              {/* Main Headline with Pink Sparkle ✦ */}
-              <div className="relative mb-5">
-                <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-[64px] xl:text-[70px] text-solly-pink leading-[1.04] tracking-tight">
-                  Choisissez votre <br />
-                  expérience Solly.
-                </h1>
-                <div className="absolute top-1 sm:top-2 -right-8 sm:-right-9 text-solly-pink select-none pointer-events-none">
-                  <Sparkle size={32} color="#DE1B52" />
-                </div>
-              </div>
-
-              {/* Subtitle */}
-              <p className="text-base sm:text-lg font-semibold text-solly-charcoal max-w-md mb-2 leading-snug">
-                Un bar gourmand à partir de 4 000 FCFA / invité. À vous de choisir celui qui accompagnera votre événement à Dakar.
-              </p>
-              <p className="text-xs sm:text-sm font-bold text-solly-charcoal/70 mb-8 uppercase tracking-wider">
-                ✦ Minimum 20 invités
-              </p>
-
-              {/* CTA with 3 pink action dashes to the left */}
-              <div className="relative flex items-center">
-                <div className="absolute -left-8 -top-0.5 pointer-events-none select-none">
-                  <BurstDoodle direction="left" color="#DE1B52" size={26} />
-                </div>
-                <Button
-                  variant="pink"
-                  size="lg"
-                  onClick={() => handleAddToBooking()}
-                  className="!px-7 !py-3.5 text-sm sm:text-base font-bold shadow-solly-pink whitespace-nowrap"
-                >
-                  Réserver mon événement →
-                </Button>
-              </div>
-            </motion.div>
-
-            {/* Right Column: Hero Real Cakes Image + Floating Price Badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-7 xl:col-span-7 relative"
-            >
-              <div className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden">
-                {/* Floating Handwritten Price Badge */}
-                <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex flex-col items-center select-none pointer-events-none">
-                  <div className="font-handwriting text-base sm:text-lg font-bold text-solly-charcoal leading-tight rotate-[6deg] text-center drop-shadow-sm bg-solly-cream/90 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-solly-charcoal/10 shadow-xs">
-                    À partir de <br />
-                    <span className="text-solly-pink font-black text-lg sm:text-xl">4 000 FCFA</span> <br />
-                    <span className="text-[11px] sm:text-xs text-solly-charcoal/70">/ invité</span>
-                  </div>
-                  <div className="-mt-1">
-                    <BurstDoodle direction="top-right" color="#2E1C14" size={18} />
-                  </div>
-                </div>
-
-                {/* Soft gradient fade on left edge */}
-                <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-solly-cream via-solly-cream/30 to-transparent z-10 pointer-events-none hidden lg:block" />
-
-                <SollyImage
-                  src={CAKE_ASSETS.hero.src}
-                  alt={CAKE_ASSETS.hero.alt}
-                  category="cake-bar"
-                  aspectRatioClass="aspect-[4/3]"
-                  className="w-full h-auto object-cover"
-                  priority
-                />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SCALLOPED YELLOW RIBBON */}
-      <section className="relative w-full">
-        <ScallopEdge color="#FFD233" height={12} />
-        <div className="bg-solly-yellow py-3 px-4">
-          <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-3 sm:gap-8 text-xs sm:text-sm md:text-base font-bold text-solly-charcoal tracking-wide text-center">
-            <Sparkle size={14} color="#2E1C14" />
-            <span>Moelleux</span>
-            <span className="text-solly-charcoal/40 hidden sm:inline">•</span>
-            <span>Crémeux</span>
-            <span className="text-solly-charcoal/40 hidden sm:inline">•</span>
-            <span>Croquant</span>
-            <span className="text-solly-charcoal/40 hidden sm:inline">•</span>
-            <span>À votre goût</span>
-            <Sparkle size={14} color="#2E1C14" />
-          </div>
-        </div>
-      </section>
-
-      {/* 3. PACKAGES SECTION: Choisissez votre bar principal */}
-      <section id="formules" className="relative w-full py-16 sm:py-24 bg-[#FAF7F2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-solly-pink/10 text-solly-pink text-xs font-bold uppercase tracking-wider mb-3">
-              <span>Mini Pancakes · Croffles · Cake Bar · Charcuterie</span>
-            </div>
-            <div className="flex items-center justify-center gap-2">
-              <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-solly-charcoal tracking-tight">
-                Choisissez votre bar principal
-              </h2>
-              <div className="-mt-3 select-none pointer-events-none">
-                <BurstDoodle direction="top-right" color="#DE1B52" size={26} />
-              </div>
-            </div>
-            <p className="text-xs sm:text-sm font-semibold text-solly-charcoal/80 mt-2 max-w-xl mx-auto">
-              Votre bar gourmand, préparé minute. Le bar principal est compris dans notre tarif de base à 4 000 FCFA / invité (minimum 20 invités), chariot et service inclus.
+    <div className="min-h-screen bg-white pb-12 text-[#242124]">
+      <section className="mx-3 mt-4 overflow-hidden rounded-[26px] bg-[#FAF5F5] sm:mx-5 sm:mt-5 sm:rounded-[32px] lg:mx-8 lg:rounded-[36px]">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-18 sm:px-10 sm:py-22 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-18 lg:px-12 lg:py-24">
+          <div className="max-w-[620px]">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.3em] text-solly-pink">Nos expériences gourmandes</p>
+            <h1 className="text-[clamp(2.9rem,5.3vw,5.3rem)] font-bold leading-[1.04] tracking-[-0.05em]">
+              À chaque envie, <span className="text-solly-pink">sa petite douceur.</span>
+            </h1>
+            <p className="mt-7 max-w-[540px] text-base leading-8 text-[#625C5E] sm:text-lg">
+              Des chariots gourmands et des animations pensées pour vos célébrations à Dakar. Choisissez l’expérience qui vous plaît, nous préparons votre proposition selon votre événement.
             </p>
+            <a href="#prestations" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-7 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">
+              Découvrir nos offres <ArrowRight size={18} />
+            </a>
           </div>
-
-          {/* 4 Packages Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-8">
-            {/* Card 1: Mini Pancakes */}
-            <div id="mini-pancakes" className="bg-white rounded-[24px] p-5 sm:p-6 border border-solly-border shadow-solly-soft flex flex-col justify-between relative scroll-mt-24">
-              <div>
-                <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shrink-0 bg-[#FFF3D6] mb-4 relative">
-                  <SollyImage
-                    src="/images/mini-pancakes/pancakes-preview.webp"
-                    alt="Mini pancakes préparés minute Solly"
-                    category="cake-bar"
-                    aspectRatioClass="aspect-[4/3]"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-                <div className="text-left mb-5">
-                  <h3 className="font-display font-black text-xl text-solly-pink">
-                    Mini Pancakes
-                  </h3>
-                  <div className="mt-1 mb-3">
-                    <p className="text-xs font-bold text-solly-charcoal">
-                      Bar principal : <span className="text-solly-pink font-black">4 000 FCFA</span> / invité
-                    </p>
-                    <span className="inline-block text-[10px] font-bold text-solly-charcoal/60 uppercase tracking-wide">
-                      Minimum 20 invités · ou +1 000 FCFA en bar supp.
-                    </span>
-                  </div>
-                  <p className="text-xs text-solly-charcoal/85 mb-3 leading-relaxed font-medium">
-                    Des mini pancakes préparés minute, moelleux et généreusement nappés.
-                  </p>
-                  <ul className="space-y-1.5 text-xs font-semibold text-solly-charcoal/90">
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Cuisson & service minute au chariot</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Sauces chaudes & toppings au choix</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Chariot & service inclus</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <Button
-                variant="pink"
-                size="md"
-                fullWidth
-                onClick={() => handleAddToBooking('Mini Pancakes')}
-                className="!py-2.5 text-xs sm:text-sm font-bold"
-              >
-                Choisir Mini Pancakes →
-              </Button>
-            </div>
-
-            {/* Card 2: Croffles */}
-            <div id="croffles" className="bg-white rounded-[24px] p-5 sm:p-6 border border-solly-border shadow-solly-soft flex flex-col justify-between relative scroll-mt-24">
-              <div>
-                <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shrink-0 bg-[#FEEED8] mb-4 relative">
-                  <SollyImage
-                    src="/images/croffles/croffle-preview.webp"
-                    alt="Croffles dorés croustillants Solly"
-                    category="cake-bar"
-                    aspectRatioClass="aspect-[4/3]"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-                <div className="text-left mb-5">
-                  <h3 className="font-display font-black text-xl text-solly-pink">
-                    Croffles
-                  </h3>
-                  <div className="mt-1 mb-3">
-                    <p className="text-xs font-bold text-solly-charcoal">
-                      Bar principal : <span className="text-solly-pink font-black">4 000 FCFA</span> / invité
-                    </p>
-                    <span className="inline-block text-[10px] font-bold text-solly-charcoal/60 uppercase tracking-wide">
-                      Minimum 20 invités · ou +1 500 FCFA en bar supp.
-                    </span>
-                  </div>
-                  <p className="text-xs text-solly-charcoal/85 mb-3 leading-relaxed font-medium">
-                    Le croissant rencontre la gaufre : croustillant, caramélisé et servi chaud.
-                  </p>
-                  <ul className="space-y-1.5 text-xs font-semibold text-solly-charcoal/90">
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Croffles dorés et croustillants</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Sauces fondantes & toppings</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Chariot & service inclus</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <Button
-                variant="pink"
-                size="md"
-                fullWidth
-                onClick={() => handleAddToBooking('Croffles')}
-                className="!py-2.5 text-xs sm:text-sm font-bold"
-              >
-                Choisir les Croffles →
-              </Button>
-            </div>
-
-            {/* Card 3: Cake Bar */}
-            <div id="cake-bar" className="bg-white rounded-[24px] p-5 sm:p-6 border border-solly-border shadow-solly-soft flex flex-col justify-between scroll-mt-24">
-              <div>
-                <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shrink-0 bg-solly-cream/50 mb-4">
-                  <SollyImage
-                    src={CAKE_ASSETS.packageSolly.src}
-                    alt={CAKE_ASSETS.packageSolly.alt}
-                    category="cake-bar"
-                    aspectRatioClass="aspect-[4/3]"
-                    className="w-full h-full object-cover object-[center_60%]"
-                  />
-                </div>
-                <div className="text-left mb-5">
-                  <h3 className="font-display font-black text-xl text-solly-pink">
-                    Cake Bar
-                  </h3>
-                  <div className="mt-1 mb-3">
-                    <p className="text-xs font-bold text-solly-charcoal">
-                      Bar principal : <span className="text-solly-pink font-black">4 000 FCFA</span> / invité
-                    </p>
-                    <span className="inline-block text-[10px] font-bold text-solly-charcoal/60 uppercase tracking-wide">
-                      Minimum 20 invités · ou +1 000 FCFA en bar supp.
-                    </span>
-                  </div>
-                  <p className="text-xs text-solly-charcoal/85 mb-3 leading-relaxed font-medium">
-                    Des cakes moelleux vanille & chocolat découpés et nappés minute au chariot.
-                  </p>
-                  <ul className="space-y-1.5 text-xs font-semibold text-solly-charcoal/90">
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Bases moelleuses vanille & chocolat</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Sauces fondantes & toppings</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Chariot & service inclus</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <Button
-                variant="pink"
-                size="md"
-                fullWidth
-                onClick={() => handleAddToBooking('Cake Bar')}
-                className="!py-2.5 text-xs sm:text-sm font-bold"
-              >
-                Choisir le Cake Bar →
-              </Button>
-            </div>
-
-            {/* Card 4: Bar à Charcuterie */}
-            <div id="charcuterie" className="bg-white rounded-[24px] p-5 sm:p-6 border border-solly-border shadow-solly-soft flex flex-col justify-between scroll-mt-24">
-              <div>
-                <div className="w-full aspect-[4/3] rounded-[16px] overflow-hidden shrink-0 bg-[#F5EFE6] mb-4">
-                  <SollyImage
-                    src={CHARCUTERIE_ASSETS.hero.src}
-                    alt={CHARCUTERIE_ASSETS.hero.alt}
-                    category="charcuterie"
-                    aspectRatioClass="aspect-[4/3]"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-                <div className="text-left mb-5">
-                  <h3 className="font-display font-black text-xl text-solly-pink">
-                    Charcuterie
-                  </h3>
-                  <div className="mt-1 mb-3">
-                    <p className="text-xs font-bold text-solly-charcoal">
-                      Bar principal : <span className="text-solly-pink font-black">4 000 FCFA</span> / invité
-                    </p>
-                    <span className="inline-block text-[10px] font-bold text-solly-charcoal/60 uppercase tracking-wide">
-                      Minimum 20 invités · ou +2 000 FCFA en bar supp.
-                    </span>
-                  </div>
-                  <p className="text-xs text-solly-charcoal/85 mb-3 leading-relaxed font-medium">
-                    Une formule salée chic avec charcuteries fines, fromages et crackers.
-                  </p>
-                  <ul className="space-y-1.5 text-xs font-semibold text-solly-charcoal/90">
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Cornets & pots élégants</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Charcuteries, gouda & raisins</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="text-solly-pink font-bold">✓</span>
-                      <span>Chariot & service inclus</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <Button
-                variant="pink"
-                size="md"
-                fullWidth
-                onClick={() => handleAddToBooking('Charcuterie')}
-                className="!py-2.5 text-xs sm:text-sm font-bold"
-              >
-                Choisir le Bar Salé →
-              </Button>
-            </div>
-          </div>
-
-          {/* Formule 2 Bars Banner */}
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-[#FFF4F7] rounded-[24px] p-6 sm:p-7 border border-solly-pink/20 shadow-solly-soft flex flex-col md:flex-row items-center justify-between gap-6 mb-4">
-              <div className="text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-solly-pink text-white text-xs font-black uppercase tracking-wider mb-2">
-                  <span>✦ Formule 2 Bars</span>
-                </div>
-                <h3 className="font-display font-black text-xl sm:text-2xl text-solly-charcoal">
-                  Envie de combiner 2 expériences ?
-                </h3>
-                <p className="text-xs sm:text-sm text-solly-charcoal/85 font-medium mt-1 max-w-xl">
-                  Associez un bar sucré et un bar salé, ou deux douceurs (ex. Mini Pancakes + Cake Bar). Vous pouvez sélectionner plusieurs bars lors de votre demande de devis.
-                </p>
-              </div>
-              <Button
-                variant="pink"
-                size="md"
-                onClick={() => handleAddToBooking('Formule 2 Bars')}
-                className="!py-3.5 !px-6 text-sm font-bold whitespace-nowrap shadow-solly-pink shrink-0"
-              >
-                Réserver une formule 2 bars →
-              </Button>
-            </div>
-
-            <p className="text-center text-[11px] sm:text-xs text-solly-charcoal/70 font-medium">
-              Base minimum 20 invités. Transport calculé selon le lieu. Acompte de 70% à la réservation, solde à J-2.
-            </p>
+          <div className="relative min-h-[330px] overflow-hidden rounded-[28px] bg-[#F1E8E4] sm:min-h-[450px]">
+            <Image src="/images/mini-pancakes/pancakes-preview.webp" alt="L’univers gourmand Solly" fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      {/* 4. FAQ ACCORDION */}
-      <section className="py-16 sm:py-20 bg-white border-t border-solly-border">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-solly-pink bg-solly-pink-soft px-3.5 py-1 rounded-full mb-3">
-              Questions fréquentes
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-solly-charcoal">
-              Tout ce que vous devez savoir
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {FAQ_ITEMS.map((faq, index) => {
-              const isOpen = openFaqIndex === index;
-              return (
-                <div
-                  key={faq.question}
-                  className="rounded-2xl border border-solly-border bg-solly-cream/40 overflow-hidden transition-colors"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-white/80 transition-colors"
-                  >
-                    <span className="font-display font-extrabold text-sm sm:text-base text-solly-charcoal">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-solly-pink shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+      <section id="prestations" className="scroll-mt-36 py-20 sm:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-12">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-solly-pink">Notre carte événementielle</p>
+          <h2 className="max-w-[780px] text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-6xl">Vos gourmandises préférées, <span className="text-solly-pink">servies par Solly.</span></h2>
+          <p className="mt-5 max-w-[680px] text-[15px] leading-7 text-[#71696B]">
+            Chaque demande est étudiée selon le nombre de convives, la durée de présence, le lieu et les options souhaitées. Les prix sont communiqués dans votre devis personnalisé.
+          </p>
+          <div className="mt-12 space-y-8">
+            {services.map((service) => (
+              <article id={service.id} key={service.id} className="scroll-mt-36 grid overflow-hidden rounded-[30px] border border-[#F1E8E9] bg-[#FCFAF9] lg:grid-cols-[.94fr_1.06fr]">
+                <div className="relative min-h-[330px] bg-[#F4ECEB] sm:min-h-[430px]">
+                  <Image src={service.image} alt={service.alt} fill sizes="(max-width: 1024px) 100vw, 46vw" className="object-cover" />
+                  <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-2 text-xs font-bold">{service.number}</span>
+                </div>
+                <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                  <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">{service.tag}</p>
+                  <h3 className="text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">{service.title}</h3>
+                  <p className="mt-5 max-w-[550px] text-[15px] leading-8 text-[#615B5C]">{service.description}</p>
+                  <ul className="mt-7 space-y-3">
+                    {service.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-3 text-sm text-[#4A4547]"><Check size={18} className="mt-0.5 shrink-0 text-solly-pink" />{feature}</li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 grid grid-cols-2 gap-3 border-t border-[#E8E0E2] pt-6">
+                    <div className="flex items-start gap-2"><Users size={18} className="mt-0.5 text-solly-pink" /><div><p className="text-xs text-[#8B8183]">Invités</p><p className="mt-1 text-sm font-bold">Selon votre événement</p></div></div>
+                    <div className="flex items-start gap-2"><Clock3 size={18} className="mt-0.5 text-solly-pink" /><div><p className="text-xs text-[#8B8183]">Durée du service</p><p className="mt-1 text-sm font-bold">Sur devis</p></div></div>
+                  </div>
+                  <button type="button" onClick={() => openBooking({ experience: service.title })} className="mt-8 inline-flex min-h-13 w-fit items-center gap-3 rounded-full bg-[#F3A3C9] px-7 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">
+                    Demander un devis <ArrowUpRight size={19}/>
                   </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <p className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-solly-charcoal/80 font-medium leading-relaxed">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
-              );
-            })}
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 10. CONVERSION BANNER */}
-      <SollyCtaBanner
-        title="Prêt à imaginer votre fête ?"
-        subtitle="Renseignez votre événement, choisissez vos expériences et votre budget en quelques clics."
-        buttonText="Réserver mon événement"
-      />
+      <section className="mx-3 mb-6 rounded-[28px] bg-[#FBF0F2] px-6 py-16 sm:mx-5 sm:rounded-[34px] sm:py-20 lg:mx-8">
+        <div className="mx-auto grid max-w-[1120px] gap-10 lg:grid-cols-[1fr_.95fr] lg:items-center">
+          <div>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-solly-pink">Encore plus de gourmandise</p>
+            <h2 className="text-4xl font-semibold leading-[1.12] tracking-[-0.04em] sm:text-5xl">Une expérience <span className="text-solly-pink">à votre image.</span></h2>
+            <p className="mt-6 max-w-[520px] text-base leading-8 text-[#665D60]">Envie de barbe à papa, de boissons ou de plusieurs animations pour le même événement ? Parlez-nous de vos envies lors de votre demande : nous étudierons les possibilités avec vous.</p>
+            <button type="button" onClick={() => openBooking()} className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-7 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">Parlons de votre projet <ArrowRight size={19}/></button>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              {label:'Barbe à papa',note:'Sur demande'},
+              {label:'Boissons',note:'Selon l’événement'},
+              {label:'Plusieurs bars',note:'Formule personnalisée'},
+              {label:'Habillage du chariot',note:'Options sur devis'},
+            ].map((extra) => (
+              <div key={extra.label} className="flex min-h-36 flex-col justify-between rounded-[22px] border border-[#F3DFE4] bg-white p-5">
+                <Sparkles size={20} className="text-solly-pink"/>
+                <div><h3 className="text-lg font-semibold">{extra.label}</h3><p className="mt-1 text-xs text-[#8A7B80]">{extra.note}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1240px] px-5 py-5 text-center sm:px-10">
+        <p className="text-sm text-[#72686B]">Vous organisez un anniversaire, un mariage ou un événement d’entreprise ?</p>
+        <Link href="/#evenements" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-solly-pink hover:underline">Découvrir les occasions que nous accompagnons <ArrowUpRight size={17}/></Link>
+      </div>
     </div>
   );
 }
