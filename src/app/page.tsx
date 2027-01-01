@@ -39,33 +39,33 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#242424]">
-      <section className="relative overflow-hidden pt-36 pb-16 sm:pt-40 sm:pb-24 lg:pt-44">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16">
-          <div className="lg:col-span-6">
-            <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#555]">Événements</p>
-            <h1 className="max-w-[720px] text-[clamp(3.2rem,7vw,7.6rem)] font-semibold leading-[0.98] tracking-[-0.06em]">
-              Invitez Solly<br />à votre <span className="text-solly-pink">événement.</span>
+      <section className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#241a1c] pt-36 pb-16 text-white sm:min-h-[780px] sm:pt-40 sm:pb-24 lg:min-h-[820px]">
+        {/* Photo temporaire : remplacer par la photo définitive du chariot. */}
+        <Image
+          src="/images/solly-assets/01-accueil/hero-cart.webp"
+          alt="Chariot gourmand Solly lors d'un événement"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20 lg:from-black/85 lg:via-black/55 lg:to-transparent" aria-hidden="true" />
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16">
+          <div className="max-w-[890px]">
+            <p className="mb-6 text-xs font-bold uppercase tracking-[0.3em] text-[#F5ACD1] sm:text-sm">Événements</p>
+            <h1 className="text-[clamp(3.2rem,7.5vw,7.7rem)] font-bold leading-[0.98] tracking-[-0.06em]">
+              Invitez Solly à votre <span className="text-[#F3A3C9]">événement.</span>
             </h1>
-            <p className="mt-8 max-w-lg text-base leading-8 text-[#555] sm:text-lg">
-              Solly apporte une touche gourmande à vos plus belles célébrations. Des bouchées préparées avec soin, un chariot plein de charme et le plaisir de partager.
+            <p className="mt-8 max-w-[670px] text-base leading-7 text-white/90 sm:text-xl sm:leading-9">
+              Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-6">
-              <Link href="/reservation" className="inline-flex min-h-12 items-center gap-3 bg-[#171717] px-7 text-sm font-semibold text-white transition-colors hover:bg-solly-pink">
-                Réserver mon événement <ArrowUpRight size={17} />
-              </Link>
-              <a href="#offres" className="inline-flex items-center gap-2 border-b border-[#222] pb-1 text-sm font-semibold">
-                Découvrir nos offres <ArrowRight size={16} />
-              </a>
-            </div>
-            <p className="mt-10 text-[12px] font-medium uppercase tracking-[0.18em] text-[#777]">La beauté en bouchées. ✦</p>
-          </div>
-          <div className="relative lg:col-span-6">
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#F6F1EA] sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Image src="/images/solly-assets/01-accueil/hero-cart.webp" alt="Chariot gourmand Solly" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-            </div>
-            <div className="absolute -bottom-5 left-5 bg-white px-6 py-4 shadow-[0_12px_42px_rgba(0,0,0,0.07)] sm:-left-7 sm:px-8">
-              <span className="block text-xs uppercase tracking-[0.22em] text-[#777]">Made with love</span>
-              <span className="mt-1 block font-handwriting text-3xl text-solly-pink">Solly ♡</span>
+            <Link href="/reservation" className="mt-9 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] transition-colors hover:bg-white sm:text-base">
+              Réserver mon événement <ArrowRight size={19}/>
+            </Link>
+            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-16 sm:text-sm">
+              <span className="border-l-2 border-[#F3A3C9] pl-4"><strong>20–200+</strong> invités</span>
+              <span className="border-l-2 border-[#F3A3C9] pl-4">Servi par notre équipe</span>
+              <span className="border-l-2 border-[#F3A3C9] pl-4">Dakar &amp; alentours</span>
             </div>
           </div>
         </div>
