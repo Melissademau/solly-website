@@ -148,7 +148,7 @@ const jsonLd = {
   servesCuisine: ['Mini pancakes', 'Croffles', 'Cake Bar', 'Barbe à papa', 'Mini croissants', 'Boissons fraîches'],
   image: 'https://www.monsolly.com/images/solly-assets/01-accueil/hero-cart.png',
   logo: 'https://www.monsolly.com/images/solly-logo.png',
-  sameAs: ['https://www.instagram.com/solly.sn/'],
+  sameAs: ['https://www.instagram.com/mon_solly/'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Formules & Prestations Solly Dakar',
