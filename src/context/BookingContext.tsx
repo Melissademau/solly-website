@@ -18,7 +18,7 @@ export type EventType =
   | "Autre événement"
   | (string & {});
 
-export type ExperienceId = 'mini-pancakes' | 'croffles' | 'cake-bar' | 'charcuterie';
+export type ExperienceId = 'mini-pancakes' | 'croffles' | 'cake-bar' | 'barbe-a-papa' | 'boissons' | 'mini-croissants' | 'charcuterie';
 
 export function getExperienceLabel(id: ExperienceId | string): string {
   switch (id) {
@@ -28,6 +28,12 @@ export function getExperienceLabel(id: ExperienceId | string): string {
       return 'Croffles';
     case 'cake-bar':
       return 'Cake Bar';
+    case 'barbe-a-papa':
+      return 'Barbe à papa';
+    case 'boissons':
+      return 'Bar à boissons';
+    case 'mini-croissants':
+      return 'Mini croissants';
     case 'charcuterie':
       return 'Charcuterie';
     default:
@@ -215,7 +221,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         let exp: ExperienceId = 'cake-bar';
         if (optLower.includes('pancake')) exp = 'mini-pancakes';
         else if (optLower.includes('croffle')) exp = 'croffles';
-        else if (optLower.includes('charcuterie') || optLower.includes('salé')) exp = 'charcuterie';
+        else if (optLower.includes('barbe') || optLower.includes('coton')) exp = 'barbe-a-papa';
+        else if (optLower.includes('boisson') || optLower.includes('jus')) exp = 'boissons';
+        else if (optLower.includes('mini croissant')) exp = 'mini-croissants';
         else if (optLower.includes('cake')) exp = 'cake-bar';
 
         setFormData((prev) => ({
@@ -242,7 +250,9 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         let exp: ExperienceId = 'cake-bar';
         if (expStr.includes('pancake')) exp = 'mini-pancakes';
         else if (expStr.includes('croffle')) exp = 'croffles';
-        else if (expStr.includes('charcuterie') || expStr.includes('salé')) exp = 'charcuterie';
+        else if (expStr.includes('barbe') || expStr.includes('coton')) exp = 'barbe-a-papa';
+        else if (expStr.includes('boisson') || expStr.includes('jus')) exp = 'boissons';
+        else if (expStr.includes('mini croissant')) exp = 'mini-croissants';
         else if (expStr.includes('cake')) exp = 'cake-bar';
 
         setFormData((prev) => ({
