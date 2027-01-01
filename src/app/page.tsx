@@ -107,7 +107,7 @@ export default function HomePage() {
             </p>
             <a href="#reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink hover:text-white sm:text-base">Réserver <ArrowRight size={19}/></a>
             <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-14 sm:text-sm">
-              <span className="border-l-2 border-[#F3A3C9] pl-4"><strong>20–200+</strong> invités</span>
+              <span className="border-l-2 border-[#F3A3C9] pl-4"><strong>10–200+</strong> invités</span>
               <span className="border-l-2 border-[#F3A3C9] pl-4">Servi par notre équipe</span>
               <span className="border-l-2 border-[#F3A3C9] pl-4">Dakar &amp; alentours</span>
             </div>
@@ -260,7 +260,7 @@ export default function HomePage() {
         <h2 className="mx-auto max-w-3xl text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.1] tracking-[-0.04em]">La beauté en bouchées.</h2>
         <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/75">Une question sur une prestation ? Notre équipe est à votre écoute pour votre prochain événement à Dakar.</p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a href="mailto:hello@monsolly.com" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3A3C9] px-6 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">Nous écrire <ArrowUpRight size={17}/></a>
+          <a href="https://wa.me/221776900458?text=Bonjour%20Solly%20%21%20Je%20souhaite%20avoir%20des%20renseignements%20sur%20vos%20chariots%20pour%20un%20%C3%A9v%C3%A9nement." target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3A3C9] px-6 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">Nous écrire <ArrowUpRight size={17}/></a>
           <a href="https://www.instagram.com/mon_solly/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#1E151B]">Instagram <ArrowUpRight size={17}/></a>
         </div>
       </section>
