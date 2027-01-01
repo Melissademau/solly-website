@@ -13,6 +13,7 @@ export function Footer() {
         <div>
           <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">Explorer</h2>
           <div className="flex flex-col items-start gap-3 text-sm">
+            <Link href="/#evenements" className="hover:text-solly-pink">Événements</Link>
             <Link href="/#offres" className="hover:text-solly-pink">Nos offres</Link>
             <Link href="/#galerie" className="hover:text-solly-pink">Galerie</Link>
             <Link href="/#notre-histoire" className="hover:text-solly-pink">Notre histoire</Link>
