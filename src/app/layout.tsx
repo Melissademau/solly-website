@@ -31,11 +31,11 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.monsolly.com'),
   title: {
-    default: 'SOLLY | Chariot Gourmand & Animation Anniversaire Enfant à Dakar',
+    default: 'SOLLY | Chariots gourmands et événements à Dakar',
     template: '%s | SOLLY Dakar',
   },
   description:
-    'L’animation originale pour vos événements à Dakar : chariot gourmand avec Cake Bar à composer, bar à boissons fraîches et chariot salé pour anniversaires d’enfants et fêtes.',
+    'Solly accompagne vos événements à Dakar avec ses chariots gourmands : mini pancakes, croffles, cake bar, barbe à papa, mini croissants et boissons.',
   keywords: [
     'chariot événement Dakar',
     'chariot anniversaire Dakar',
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: 'SOLLY | Chariot Gourmand & Animation Anniversaire Enfant à Dakar',
+    title: 'SOLLY | Chariots gourmands et événements à Dakar',
     description:
-      'Chariot gourmand mobile, Cake Bar à composer minute et bar à boissons fraîches pour anniversaires et célébrations inoubliables à Dakar.',
+      'Chariots gourmands et animations événementielles : mini pancakes, croffles, cake bar, barbe à papa et boissons à Dakar.',
     url: 'https://www.monsolly.com',
     siteName: 'SOLLY',
     locale: 'fr_FR',
@@ -76,9 +76,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SOLLY | Chariot Gourmand & Animation Anniversaire Enfant à Dakar',
+    title: 'SOLLY | Chariots gourmands et événements à Dakar',
     description:
-      'L’expérience gourmande mobile n°1 à Dakar pour anniversaires d’enfants, baby showers et événements.',
+      'Des expériences gourmandes pour vos mariages, anniversaires et événements à Dakar.',
     images: ['/images/solly-assets/01-accueil/hero-cart.png'],
   },
   robots: {
@@ -117,7 +117,7 @@ const jsonLd = {
   name: 'SOLLY — Chariot Gourmand & Animations Événementielles Dakar',
   alternateName: 'Solly Dakar',
   description:
-    'Service de chariot gourmand et animation originale pour anniversaires d’enfants, baptêmes, baby showers et événements d’entreprise à Dakar. Cake Bar à composer minute, bar à boissons fraîches artisanales et bar à charcuterie.',
+    'Service de chariots gourmands et animations pour anniversaires, mariages, baby showers et événements d’entreprise à Dakar. Mini pancakes, croffles, cake bar, barbe à papa, mini croissants et boissons.',
   url: 'https://www.monsolly.com',
   telephone: '+221776900458',
   email: 'hello@monsolly.com',
@@ -145,10 +145,10 @@ const jsonLd = {
     { '@type': 'AdministrativeArea', name: 'Mermoz' },
     { '@type': 'AdministrativeArea', name: 'Ouakam' },
   ],
-  servesCuisine: ['Cake Bar', 'Pâtisserie minute', 'Jus locaux frais', 'Charcuterie & Apéritif'],
+  servesCuisine: ['Mini pancakes', 'Croffles', 'Cake Bar', 'Barbe à papa', 'Mini croissants', 'Boissons fraîches'],
   image: 'https://www.monsolly.com/images/solly-assets/01-accueil/hero-cart.png',
   logo: 'https://www.monsolly.com/images/solly-logo.png',
-  sameAs: ['https://www.instagram.com/monsolly'],
+  sameAs: ['https://www.instagram.com/solly.sn/'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Formules & Prestations Solly Dakar',
