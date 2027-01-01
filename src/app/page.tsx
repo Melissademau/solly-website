@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useBooking } from '@/context/BookingContext';
 
 const offers = [
@@ -177,7 +177,7 @@ export default function HomePage() {
             {gallerySlots.map((label, index) => (
               <div key={label} className={`relative flex items-center justify-center overflow-hidden rounded-[22px] border border-[#E8E6E2] bg-white ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
                 <div className="flex flex-col items-center gap-3 px-4 text-center text-[#aaa]">
-                  <Sparkles size={index === 0 ? 32 : 21} strokeWidth={1}/>
+                  <span className="h-7 w-7 rounded-full border border-[#D5CED0]" aria-hidden="true"/>
                   <span className="text-[10px] font-medium uppercase tracking-[0.16em] sm:text-xs">{label}</span>
                 </div>
                 <span className="absolute bottom-3 right-3 text-[9px] uppercase tracking-[0.12em] text-[#aaa]">Photo à venir</span>
@@ -192,8 +192,8 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1250px] gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
           <div className="flex min-h-[420px] items-center justify-center rounded-[28px] bg-[#F9F4F2] px-8 py-12">
             <div className="max-w-sm text-center">
-              <span className="text-6xl text-solly-pink">✦</span>
-              <p className="mt-6 font-handwriting text-5xl leading-tight text-solly-pink">La beauté<br/>en bouchées.</p>
+              
+              <p className="mt-6 font-display text-[44px] font-semibold leading-tight text-solly-pink">La beauté<br/>en bouchées.</p>
               <p className="mt-7 text-xs font-medium uppercase tracking-[0.25em]">Solly · Dakar</p>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function HomePage() {
             <h2 className="text-4xl leading-[1.12] tracking-[-0.045em] sm:text-6xl">Les petites attentions font les grands souvenirs.</h2>
             <p className="mt-8 text-base leading-8 text-[#555]">Chez Solly, nous croyons que les plus beaux moments se cachent aussi dans les détails. Une jolie présentation, une douceur partagée, un sourire autour du chariot…</p>
             <p className="mt-4 text-base leading-8 text-[#555]">C’est avec cette envie de rendre les célébrations encore plus chaleureuses que Solly prend vie à Dakar. Nous imaginons des expériences gourmandes simples, soignées et pleines de joie.</p>
-            <p className="mt-10 font-handwriting text-4xl text-solly-pink">Avec Amour, Mélissa ♡</p>
+            <p className="mt-10 font-handwriting text-4xl text-solly-pink">Avec Amour, Mélissa</p>
             <Link href="/notre-histoire" className="mt-8 inline-flex items-center gap-2 border-b border-[#222] pb-1 text-sm font-semibold">Découvrir notre histoire <ArrowUpRight size={16}/></Link>
           </div>
         </div>
