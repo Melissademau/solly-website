@@ -83,9 +83,9 @@ h1, h2, h3, h4, .font-display {
   color: #2E1C14;
 }
 
-/* Bandeau d'annonce Solly V2 : défilement continu, pause au survol. */
+/* Bandeau d’annonce Solly V2 : boucle continue sans interruption. */
 .solly-announcement-track {
-  animation: solly-announcement-scroll 22s linear infinite;
+  animation: solly-announcement-scroll 64s linear infinite;
 }
 
 @keyframes solly-announcement-scroll {
@@ -93,10 +93,6 @@ h1, h2, h3, h4, .font-display {
   to { transform: translateX(-50%); }
 }
 
-.solly-announcement-track:hover,
-.solly-announcement-track:focus-within {
-  animation-play-state: paused;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .solly-announcement-track { animation: none; }
