@@ -207,7 +207,7 @@ export default function PartenairesPage() {
 
   const getB2BWhatsAppUrl = () => {
     const text =
-      `Bonjour Solly ! ✨ Je vous contacte au nom de *${formData.company || 'notre entreprise'}* pour un projet événementiel.\n\n` +
+      `Bonjour Solly !  Je vous contacte au nom de *${formData.company || 'notre entreprise'}* pour un projet événementiel.\n\n` +
       `👤 Contact : ${formData.contactName}\n` +
       `📞 Téléphone : ${formData.countryCode} ${formData.phone}\n` +
       `📧 Email : ${formData.email}\n` +
@@ -500,7 +500,7 @@ export default function PartenairesPage() {
 
                 <div className="space-y-1.5">
                   <h3 className="font-display font-semibold text-2xl sm:text-3xl text-solly-pink">
-                    Merci ✨
+                    Merci 
                   </h3>
                   <p className="text-sm sm:text-base text-[#242124] font-semibold max-w-md mx-auto leading-relaxed">
                     Notre équipe vous recontacte pour construire une proposition adaptée à votre projet.
