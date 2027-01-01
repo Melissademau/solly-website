@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Phone, Mail, Clock } from 'lucide-react';
-import { Sparkle } from '@/components/ui/Doodles';
 
 export const metadata: Metadata = {
   title: 'Conditions Générales de Vente (CGV) | Solly Dakar',
@@ -30,8 +29,8 @@ export default function CGVPage() {
 
         {/* En-tête de la page */}
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-solly-border p-6 sm:p-10 shadow-solly-card mb-8 relative overflow-hidden">
-          <div className="flex items-center gap-2 text-xs font-display font-black uppercase tracking-widest text-solly-pink mb-3">
-            <Sparkle size={14} color="#DE1B52" />
+          <div className="flex items-center gap-2 text-xs font-display font-semibold uppercase tracking-widest text-solly-pink mb-3">
+            
             <span>INFORMATIONS CONTRACTUELLES</span>
           </div>
 
@@ -56,9 +55,9 @@ export default function CGVPage() {
         </div>
 
         {/* Encadré Points Clés */}
-        <div className="bg-[#FFF8E3] border border-[#FDE68A] rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-8 text-xs sm:text-sm text-amber-950 space-y-2.5 shadow-2xs">
+        <div className="bg-[#FFF8E3] border border-[#FDE68A] rounded-[22px] sm:rounded-[26px] p-5 sm:p-6 mb-8 text-xs sm:text-sm text-amber-950 space-y-2.5 shadow-2xs">
           <div className="flex items-center gap-2 font-display font-bold text-amber-900 text-sm sm:text-base">
-            <span>✨</span>
+            
             <span>En résumé : les 3 règles clés de votre réservation Solly</span>
           </div>
           <ul className="space-y-1.5 list-disc list-inside text-amber-900/90 font-medium">
@@ -78,7 +77,7 @@ export default function CGVPage() {
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-solly-border p-6 sm:p-10 shadow-solly-card space-y-8 sm:space-y-10 text-solly-charcoal text-sm sm:text-base leading-relaxed">
           {/* Article 1 */}
           <section className="space-y-2">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>1.</span> Objet & Champ d&apos;application
             </h2>
             <p className="text-solly-charcoal/80">
@@ -98,7 +97,7 @@ export default function CGVPage() {
 
           {/* Article 2 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>2.</span> Émission du Devis & Durée de Validité
             </h2>
             <p className="text-solly-charcoal/80">
@@ -114,7 +113,7 @@ export default function CGVPage() {
 
           {/* Article 3 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>3.</span> Réservation Ferme & Modalités de Paiement
             </h2>
             <p className="text-solly-charcoal/80">
@@ -140,14 +139,14 @@ export default function CGVPage() {
 
           {/* Article 4 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>4.</span> Prestations Incluses & Déroulement
             </h2>
             <p className="text-solly-charcoal/80">
               Sauf mention contraire explicite figurant sur le devis validé, l&apos;expérience Solly inclut :
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-white border border-solly-border shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-[22px] bg-white border border-solly-border shadow-2xs space-y-1">
                 <div className="font-bold text-solly-charcoal text-xs sm:text-sm flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-solly-pink shrink-0" />
                   <span>Chariot jaune & Décoration</span>
@@ -156,7 +155,7 @@ export default function CGVPage() {
                   Le chariot signature Solly jaune soleil, les arts de la table, les contenants et barquettes de présentation.
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-solly-border shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-[22px] bg-white border border-solly-border shadow-2xs space-y-1">
                 <div className="font-bold text-solly-charcoal text-xs sm:text-sm flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-solly-pink shrink-0" />
                   <span>Service & Maître de Bar</span>
@@ -165,7 +164,7 @@ export default function CGVPage() {
                   Présence d&apos;un membre de l&apos;équipe Solly pour animer, servir avec le sourire et accompagner vos convives.
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-solly-border shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-[22px] bg-white border border-solly-border shadow-2xs space-y-1">
                 <div className="font-bold text-solly-charcoal text-xs sm:text-sm flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-solly-pink shrink-0" />
                   <span>Installation & Démontage</span>
@@ -174,7 +173,7 @@ export default function CGVPage() {
                   Arrivée préalable de l&apos;équipe pour l&apos;installation complète, et démontage propre à l&apos;issue de la prestation.
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white border border-solly-border shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-[22px] bg-white border border-solly-border shadow-2xs space-y-1">
                 <div className="font-bold text-solly-charcoal text-xs sm:text-sm flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-solly-pink shrink-0" />
                   <span>Logistique & Déplacement (Dakar)</span>
@@ -188,7 +187,7 @@ export default function CGVPage() {
 
           {/* Article 5 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>5.</span> Conditions d&apos;Accès & Obligations du Client
             </h2>
             <p className="text-solly-charcoal/80">
@@ -209,7 +208,7 @@ export default function CGVPage() {
 
           {/* Article 6 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>6.</span> Allergènes & Sécurité Alimentaire
             </h2>
             <p className="text-solly-charcoal/80">
@@ -222,7 +221,7 @@ export default function CGVPage() {
 
           {/* Article 7 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>7.</span> Modification, Annulation & Remboursement
             </h2>
             <p className="text-solly-charcoal/80">
@@ -236,7 +235,7 @@ export default function CGVPage() {
 
           {/* Article 8 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>8.</span> Responsabilité & Force Majeure
             </h2>
             <p className="text-solly-charcoal/80">
@@ -249,7 +248,7 @@ export default function CGVPage() {
 
           {/* Article 9 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>9.</span> Droit à l&apos;Image
             </h2>
             <p className="text-solly-charcoal/80">
@@ -259,7 +258,7 @@ export default function CGVPage() {
 
           {/* Article 10 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>10.</span> Droit Applicable & Règlement des Litiges
             </h2>
             <p className="text-solly-charcoal/80">
@@ -269,7 +268,7 @@ export default function CGVPage() {
         </div>
 
         {/* Bloc Contact & Assistance */}
-        <div className="mt-8 bg-white rounded-2xl sm:rounded-3xl border border-solly-border p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-solly-soft">
+        <div className="mt-8 bg-white rounded-[22px] sm:rounded-[26px] border border-solly-border p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-solly-soft">
           <div>
             <h3 className="text-base sm:text-lg font-display font-bold text-solly-charcoal">
               Une question sur nos conditions ?
