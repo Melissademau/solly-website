@@ -101,3 +101,7 @@ h1, h2, h3, h4, .font-display {
 @media (prefers-reduced-motion: reduce) {
   .solly-announcement-track { animation: none; }
 }
+
+/* Solly V2: rounded controls and matching pink accent throughout the website. */
+button, input, select, textarea { accent-color: #DE1B52; }
+button { border-radius: 9999px; }
