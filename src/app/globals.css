@@ -82,3 +82,22 @@ h1, h2, h3, h4, .font-display {
   background-color: #FFDDE6;
   color: #2E1C14;
 }
+
+/* Bandeau d'annonce Solly V2 : défilement continu, pause au survol. */
+.solly-announcement-track {
+  animation: solly-announcement-scroll 22s linear infinite;
+}
+
+@keyframes solly-announcement-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.solly-announcement-track:hover,
+.solly-announcement-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solly-announcement-track { animation: none; }
+}
