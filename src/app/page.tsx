@@ -61,8 +61,8 @@ export default function HomePage() {
             <p className="mt-7 max-w-[530px] text-[15px] leading-7 text-white/95 sm:text-[17px] sm:leading-8">
               Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
-            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-solly-pink px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink-hover sm:text-base">
-              Réserver mon événement <ArrowRight size={19}/>
+            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink hover:text-white sm:text-base">
+              Réserver <ArrowRight size={19}/>
             </Link>
             <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-14 sm:text-sm">
               <span className="border-l-2 border-solly-pink pl-4"><strong>20–200+</strong> invités</span>
