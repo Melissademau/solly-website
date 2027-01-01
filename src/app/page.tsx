@@ -9,7 +9,8 @@ const offers = [
   {
     number: '01',
     title: 'Mini pancakes',
-    description: 'De petites bouchées moelleuses, des sauces gourmandes et une touche de magie.',
+    description: 'Mini pancakes préparés en live, avec sauces et toppings selon vos envies.',
+    details: 'Préparation en live · Service par l’équipe',
     image: '/images/mini-pancakes/pancakes-preview.webp',
     alt: 'Mini pancakes Solly',
     anchor: 'mini-pancakes',
@@ -17,7 +18,8 @@ const offers = [
   {
     number: '02',
     title: 'Croffles',
-    description: 'Le meilleur du croissant et de la gaufre, délicieusement doré.',
+    description: 'Croissants gaufrés et caramélisés, servis avec de délicieuses garnitures.',
+    details: 'Service gourmand · Options sur devis',
     image: '/images/croffles/croffle-preview.webp',
     alt: 'Croffle gourmand Solly',
     anchor: 'croffles',
@@ -25,7 +27,8 @@ const offers = [
   {
     number: '03',
     title: 'Cake Bar',
-    description: 'Composez votre bouchée idéale avec nos nappages et toppings.',
+    description: 'Une expérience à composer avec sauces, gourmandises et toppings.',
+    details: 'Bar personnalisé · Service par l’équipe',
     image: '/images/solly-assets/01-accueil/cake-bar-preview.png',
     alt: 'Cake Bar Solly',
     anchor: 'cake-bar',
@@ -135,7 +138,7 @@ export default function HomePage() {
               <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">Nos expériences gourmandes</p>
               <h2 className="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">À chaque envie,<br /><span className="text-solly-pink">sa petite douceur.</span></h2>
             </div>
-            <p className="max-w-sm text-sm leading-7 text-[#666]">Des expériences à savourer sur place, avec une présentation qui s’accorde à vos moments précieux.</p>
+            <p className="max-w-sm text-sm leading-7 text-[#666]">Des chariots gourmands, une équipe au service de vos invités et des prestations adaptées à chaque célébration.</p>
           </div>
           <div className="grid gap-7 md:grid-cols-3">
             {offers.map((offer) => (
@@ -148,6 +151,7 @@ export default function HomePage() {
                   <div>
                     <h3 className="text-2xl font-semibold tracking-[-0.03em]">{offer.title}</h3>
                     <p className="mt-2 max-w-sm text-sm leading-6 text-[#666]">{offer.description}</p>
+                    <p className="mt-4 text-xs font-semibold text-solly-pink">{offer.details}</p>
                   </div>
                   <ArrowUpRight className="mt-1 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={20} />
                 </div>
@@ -155,7 +159,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Link href="/experiences" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#242424] px-6 text-sm font-semibold transition-colors hover:bg-[#242424] hover:text-white">Toutes nos offres <ArrowUpRight size={16}/></Link>
+            <Link href="/experiences" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#242424] px-6 text-sm font-semibold transition-colors hover:bg-[#242424] hover:text-white">Découvrir nos prestations <ArrowUpRight size={16}/></Link>
           </div>
         </div>
       </section>
