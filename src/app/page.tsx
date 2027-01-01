@@ -51,14 +51,14 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20 lg:from-black/80 lg:via-black/45 lg:to-transparent" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-[1330px] px-6 sm:px-10 lg:px-11">
-          <div className="max-w-[850px] lg:ml-[19%]">
-            <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-solly-pink sm:text-xs">
+          <div className="max-w-[660px] lg:ml-[7%]">
+            <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#F3A3C9] sm:text-xs">
               Événements
             </p>
-            <h1 className="max-w-[900px] text-[clamp(3.2rem,7vw,6.6rem)] font-bold leading-[0.99] tracking-[-0.06em]">
-              Invitez Solly<br className="hidden sm:block" /> à votre <span className="text-solly-pink">événement.</span>
+            <h1 className="max-w-[690px] text-[clamp(2.85rem,5.25vw,5.35rem)] font-bold leading-[1.04] tracking-[-0.045em]">
+              Invitez Solly<br className="hidden sm:block" /> à votre <span className="text-[#F3A3C9]">événement.</span>
             </h1>
-            <p className="mt-7 max-w-[570px] text-[15px] leading-7 text-white/95 sm:text-[19px] sm:leading-8">
+            <p className="mt-7 max-w-[530px] text-[15px] leading-7 text-white/95 sm:text-[17px] sm:leading-8">
               Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
             <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-solly-pink px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink-hover sm:text-base">
