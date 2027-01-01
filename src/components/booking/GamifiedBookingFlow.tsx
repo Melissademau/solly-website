@@ -12,7 +12,6 @@ import {
   Check,
   ArrowRight,
   ArrowLeft,
-  Sparkles,
   MessageCircle,
   ChevronDown,
   Plus,
@@ -27,7 +26,7 @@ import {
   UtensilsCrossed,
   Palette,
 } from 'lucide-react';
-import { SollyLogo, Sparkle } from '@/components/ui/Doodles';
+import { SollyLogo } from '@/components/ui/Doodles';
 import {
   useBooking,
   EventType,
@@ -100,14 +99,6 @@ const EXPERIENCES_CATALOG = [
     tag: 'Signature Solly',
     priceInfo: 'Principal ou +1 000 FCFA',
     image: '/images/cake-bar/cake-bar-two-cakes.jpg',
-  },
-  {
-    id: 'charcuterie' as ExperienceId,
-    title: 'Charcuterie',
-    subtitle: 'Cornets et pots apéritifs chics avec fromages, salaisons et fruits',
-    tag: 'L’accord salé chic',
-    priceInfo: 'Principal ou +2 000 FCFA',
-    image: '/images/solly-assets/04-charcuterie/aperitif-gourmand.png',
   },
 ];
 
@@ -415,8 +406,8 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
             >
               {/* Sparkle graphic */}
               <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
-                <Sparkle size={18} color="#DE1B52" className="absolute -top-1 -right-1 animate-bounce" />
-                <Sparkle size={14} color="#DE1B52" className="absolute -bottom-1 -left-2 animate-pulse" />
+                
+                
                 <div className="w-18 h-18 rounded-full bg-[#FFF8E3] border-2 border-[#FDE68A] flex items-center justify-center shadow-solly-soft">
                   <CheckCircle2 className="w-10 h-10 text-solly-pink" />
                 </div>
@@ -425,7 +416,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
               {/* Headline */}
               <div className="space-y-1.5">
                 <h2 className="text-2xl sm:text-3xl font-display font-black text-solly-pink tracking-tight leading-tight">
-                  Votre demande est bien envoyée ✨
+                  Votre demande est bien envoyée
                 </h2>
                 <p className="text-xs sm:text-sm text-solly-charcoal/90 font-semibold leading-relaxed">
                   Notre équipe vous contacte sur WhatsApp pour imaginer la suite avec vous.
@@ -544,7 +535,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                     {formData.selectedExperiences && formData.selectedExperiences.length > 0 && (
                       <div className="flex items-center justify-center mt-2.5">
                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-solly-pink/10 border border-solly-pink/20 text-solly-pink text-xs font-bold">
-                          <Sparkles className="w-3.5 h-3.5" />
+                          
                           <span>
                             Bar présélectionné : {formData.selectedExperiences.map((id) => getExperienceLabel(id)).join(' + ')}
                           </span>
@@ -807,7 +798,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                   {/* Encadré informatif épuré avec règle de calcul dynamique */}
                   <div className="bg-[#FFF9E6] border border-[#FDE68A] text-solly-charcoal rounded-2xl p-3.5 flex items-center justify-between text-xs font-medium">
                     <div className="flex items-center gap-2.5">
-                      <Sparkle size={16} color="#DE1B52" className="shrink-0" />
+                      
                       <span>À partir de 4 000 FCFA / invité · minimum 20 invités</span>
                     </div>
                     <span className="font-extrabold text-solly-pink font-display whitespace-nowrap pl-2">
@@ -963,7 +954,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
                         value: 'oui',
                         title: 'Oui',
                         desc: 'Chariot, supports ou vaisselle sur mesure',
-                        icon: Sparkles,
+                        icon: Check,
                       },
                       {
                         value: 'non',
@@ -1406,7 +1397,7 @@ export function GamifiedBookingFlow({ onClose, isInline = false }: GamifiedBooki
               ) : (
                 <>
                   <span>Envoyer ma demande</span>
-                  <Sparkles className="w-4 h-4" />
+                  
                 </>
               )}
             </button>
