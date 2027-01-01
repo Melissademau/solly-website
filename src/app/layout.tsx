@@ -3,6 +3,7 @@ import { Fredoka, Quicksand, Caveat } from 'next/font/google';
 import './globals.css';
 import { BookingProvider } from '@/context/BookingContext';
 import { Navbar } from '@/components/navigation/Navbar';
+import { AnnouncementBar } from '@/components/navigation/AnnouncementBar';
 import { Footer } from '@/components/navigation/Footer';
 import { BookingModal } from '@/components/booking/BookingModal';
 
@@ -199,8 +200,9 @@ export default function RootLayout({
       </head>
       <body className="font-sans min-h-screen flex flex-col bg-solly-cream text-solly-charcoal antialiased selection:bg-solly-pink/20 selection:text-solly-charcoal text-[15px] sm:text-[16px] leading-relaxed">
         <BookingProvider>
+          <AnnouncementBar />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pt-10">{children}</main>
           <Footer />
           <BookingModal />
         </BookingProvider>
