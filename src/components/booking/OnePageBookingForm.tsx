@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { useBooking, getExperienceLabel, ExperienceId } from '@/context/BookingContext';
 
@@ -65,7 +65,7 @@ export function OnePageBookingForm() {
     return `https://wa.me/221776900458?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
-  const handleSend = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSend = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const digits = formData.phone.replace(/\D/g, '');
     if (!formData.firstName.trim() || digits.length < 7 || digits.length > 15 || !formData.eventDate || !formData.address.trim()) {
@@ -131,7 +131,7 @@ export function OnePageBookingForm() {
           <label className="block text-[13px] font-semibold">Votre numéro WhatsApp *
             <div className="mt-2 flex gap-2">
               <select aria-label="Indicatif international" className="min-h-12 w-[88px] rounded-[15px] border border-[#E8E0E2] bg-[#FBF9F8] px-2 text-sm" value={formData.countryCode} onChange={e=>setFormData(prev=>({...prev,countryCode:e.target.value}))}>
-                <option value="+221">+221</option><option value="+33">+33</option><option value="+225">+225</option><option value="+1">+1</option><option value="+44">+44</option><option value="+ autres">Autre</option>
+                <option value="+221">+221</option><option value="+33">+33</option><option value="+225">+225</option><option value="+1">+1</option><option value="+44">+44</option>
               </select>
               <input type="tel" inputMode="tel" autoComplete="tel-national" required className={`${inputStyle} min-w-0 flex-1`} placeholder="77 123 45 67" value={formData.phone} onChange={e=>setField('phone', e.target.value)}/>
             </div>
