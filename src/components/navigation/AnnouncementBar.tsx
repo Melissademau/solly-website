@@ -5,12 +5,14 @@ const messages = ['Réservations pour 2027 ouvertes', 'La beauté en bouchées']
 function MarqueeContent() {
   return (
     <span className="flex shrink-0 items-center gap-8 pr-8" aria-hidden="true">
-      {messages.map((message) => (
-        <span key={message} className="flex shrink-0 items-center gap-8">
-          <span>{message}</span>
-          <span className="text-white/50" aria-hidden="true">·</span>
-        </span>
-      ))}
+      {Array.from({ length: 10 }, (_, repeat) =>
+        messages.map((message, index) => (
+          <span key={`${repeat}-${index}`} className="flex shrink-0 items-center gap-8">
+            <span>{message}</span>
+            <span className="text-white/50" aria-hidden="true">·</span>
+          </span>
+        ))
+      )}
     </span>
   );
 }
@@ -21,9 +23,9 @@ export function AnnouncementBar() {
       <Link
         href="/#reservation"
         aria-label="Réservations pour 2027 ouvertes. La beauté en bouchées. Réserver."
-        className="group block w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+        className="block w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
       >
-        <div className="solly-announcement-track flex w-max items-center whitespace-nowrap text-[11px] font-semibold tracking-[0.12em] uppercase sm:text-xs">
+        <div className="solly-announcement-track flex w-max items-center whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs">
           <MarqueeContent />
           <MarqueeContent />
         </div>
