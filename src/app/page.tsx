@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ArrowUpRight, Check, Clock3, Users } from 'lucide-react';
-import { GamifiedBookingFlow } from '@/components/booking/GamifiedBookingFlow';
+import { OnePageBookingForm } from '@/components/booking/OnePageBookingForm';
 import { useBooking, ExperienceId } from '@/context/BookingContext';
 
 const services: {
@@ -16,25 +16,25 @@ const services: {
   alt: string;
 }[] = [
   {
-    id: 'mini-pancakes', number: '01', title: 'Mini Pancakes Bar',
+    id: 'mini-pancakes', number: '01', title: 'Chariot à mini pancakes',
     description: 'Des mini pancakes moelleux, préparés en live et servis avec des sauces et toppings gourmands.',
     details: ['Préparation en live', 'Sauces et toppings au choix'],
     image: '/images/mini-pancakes/pancakes-preview.webp', alt: 'Mini pancakes Solly',
   },
   {
-    id: 'croffles', number: '02', title: 'Croffles Bar',
+    id: 'croffles', number: '02', title: 'Chariot à gaufres croustillantes',
     description: 'Le croissant revisité : gaufré, doré et caramélisé, accompagné de garnitures gourmandes.',
     details: ['Service par notre équipe', 'Garnitures selon la formule'],
     image: '/images/croffles/croffle-preview.webp', alt: 'Croffles Solly',
   },
   {
-    id: 'cake-bar', number: '03', title: 'Cake Bar',
+    id: 'cake-bar', number: '03', title: 'Chariot à gâteaux',
     description: 'Une sélection de douceurs à personnaliser avec des sauces et toppings, selon l’univers de votre fête.',
     details: ['Présentation soignée', 'Garnitures personnalisables'],
     image: '/images/solly-assets/01-accueil/cake-bar-preview.png', alt: 'Cake Bar Solly',
   },
   {
-    id: 'barbe-a-papa', number: '04', title: 'Barbe à papa',
+    id: 'barbe-a-papa', number: '04', title: 'Chariot à barbe à papa',
     description: 'Une douceur incontournable confectionnée devant vos invités pour une touche festive.',
     details: ['Préparation sur place', 'Animation sucrée'],
     image: null, alt: '',
@@ -46,9 +46,21 @@ const services: {
     image: '/images/solly-assets/03-boissons/boissons-trio.webp', alt: 'Boissons fraîches Solly',
   },
   {
-    id: 'mini-croissants', number: '06', title: 'Mini croissants',
-    description: 'De petites bouchées feuilletées pour varier les plaisirs de vos invités.',
-    details: ['Format à partager', 'En complément sur devis'],
+    id: 'mini-pizza', number: '06', title: 'Chariot à mini pizza',
+    description: 'Des mini pizzas gourmandes pour une pause salée et conviviale.',
+    details: ['Animation salée', 'Service par notre équipe'],
+    image: null, alt: '',
+  },
+  {
+    id: 'salades', number: '07', title: 'Bar à salades',
+    description: 'Une sélection fraîche et colorée, composée selon les envies de vos invités.',
+    details: ['Bar salé', 'Composition sur mesure'],
+    image: null, alt: '',
+  },
+  {
+    id: 'glaces', number: '08', title: 'Bar à glaces',
+    description: 'Une parenthèse glacée avec des saveurs gourmandes et leurs accompagnements.',
+    details: ['Bar à glaces', 'Service selon la formule'],
     image: null, alt: '',
   },
 ];
@@ -116,11 +128,11 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {eventTypes.map(event => (
-              <a key={event.number} href="#reservation" onClick={() => preselectEvent(event.eventType)} className={`group flex min-h-[225px] flex-col rounded-[23px] p-5 transition-transform duration-300 hover:-translate-y-1 ${event.tone}`}>
-                <span className="mb-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-xs font-semibold">{event.number}</span>
-                <h3 className="mt-5 text-[22px] font-semibold leading-tight tracking-[-0.03em]">{event.title}</h3>
-                <p className="mt-2 text-[13px] leading-5 text-[#514A4A]">{event.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-solly-pink">Préparer mon événement <ArrowUpRight size={15}/></span>
+              <a key={event.number} href="#reservation" onClick={() => preselectEvent(event.eventType)} className={`group relative isolate flex aspect-[3/4] min-h-[310px] flex-col justify-end overflow-hidden rounded-[26px] p-6 transition-transform duration-300 hover:-translate-y-1 ${event.tone}`}>
+                <div className="absolute -right-14 -top-8 h-[75%] w-[100%] rounded-full border-[28px] border-white/45 transition-transform duration-500 group-hover:scale-105" aria-hidden="true"/><span className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-xs font-bold">{event.number}</span>
+                <h3 className="relative mt-5 text-[25px] font-semibold leading-tight tracking-[-0.03em]">{event.title}</h3>
+                <p className="relative mt-3 text-[13px] leading-[1.6] text-[#514A4A]">{event.description}</p>
+                <span className="relative mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-solly-pink">Préparer mon événement <ArrowUpRight size={15}/></span>
               </a>
             ))}
           </div>
@@ -134,12 +146,12 @@ export default function HomePage() {
             <h2 className="text-[clamp(2.3rem,4.2vw,3.8rem)] font-semibold leading-[1.08] tracking-[-0.045em]">Notre carte <span className="text-solly-pink">événementielle.</span></h2>
             <p className="mt-4 max-w-[630px] text-sm leading-7 text-[#665F62] sm:text-[15px]">Choisissez une ou plusieurs expériences gourmandes. Notre équipe adapte la prestation au nombre d’invités, à la durée du service et à votre événement.</p>
           </div>
-          <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {services.map(service => (
               <article id={service.id} key={service.id} className="group flex h-full scroll-mt-36 flex-col overflow-hidden rounded-[22px] border border-[#ECE7E6] bg-white shadow-[0_6px_24px_rgba(27,20,20,0.035)]">
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F8F1EF]">
                   {service.image ? (
-                    <Image src={service.image} alt={service.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    <Image src={service.image} alt={service.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#F9F4F2] text-center">
                       <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9F838B]">Solly</span>
@@ -148,9 +160,9 @@ export default function HomePage() {
                   )}
                   <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold">{service.number}</span>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.035em]">{service.title}</h3>
-                  <p className="mt-2 min-h-[66px] text-[13px] leading-[1.6] text-[#615B5D]">{service.description}</p>
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="text-[19px] font-semibold leading-[1.2] tracking-[-0.035em]">{service.title}</h3>
+                  <p className="mt-2 min-h-[75px] text-[12px] leading-[1.6] text-[#615B5D]">{service.description}</p>
                   <div className="mt-4 space-y-2 border-t border-[#EEE8E8] pt-4">
                     {service.details.map(detail => (
                       <div key={detail} className="flex items-start gap-2 text-[12px] leading-5 text-[#4C4749]">
@@ -169,7 +181,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <p className="mt-5 text-xs leading-6 text-[#837A7D]">Les tarifs et la durée de service sont adaptés à votre demande. Les visuels manquants seront remplacés par nos photos.</p>
+          <p className="mt-5 text-xs leading-6 text-[#837A7D]">Les frais de déplacement sont payants et varient selon le lieu. Les tarifs et la durée de service sont adaptés à votre demande. Les visuels manquants seront remplacés par nos photos.</p>
         </div>
       </section>
 
@@ -180,7 +192,7 @@ export default function HomePage() {
               <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Galerie Solly</p>
               <h2 className="text-[clamp(2.3rem,4vw,3.55rem)] font-semibold leading-[1.08] tracking-[-0.04em]">Des instants <span className="text-solly-pink">à croquer.</span></h2>
             </div>
-            <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Voir Instagram <ArrowUpRight size={16}/></a>
+            <a href="https://www.instagram.com/mon_solly/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Voir Instagram <ArrowUpRight size={16}/></a>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {gallerySlots.map((label, index) => (
@@ -215,8 +227,8 @@ export default function HomePage() {
             <h2 className="text-[clamp(2.3rem,4.5vw,3.8rem)] font-semibold leading-[1.08] tracking-[-0.045em]">Parlons de <span className="text-solly-pink">votre événement.</span></h2>
             <p className="mx-auto mt-4 max-w-[660px] text-sm leading-7 text-[#665F62] sm:text-[15px]">Date, lieu, nombre d’invités et expériences souhaitées : partagez les détails avec notre équipe pour recevoir une proposition adaptée.</p>
           </div>
-          <div className="overflow-hidden rounded-[24px] border border-[#EEE8E8] bg-[#FAF8F7] p-3 sm:p-6">
-            <GamifiedBookingFlow isInline={true}/>
+          <div className="overflow-hidden rounded-[24px] border border-[#EEE8E8] bg-white p-0">
+            <OnePageBookingForm/>
           </div>
         </div>
       </section>
@@ -227,7 +239,7 @@ export default function HomePage() {
         <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/75">Une question sur une prestation ? Notre équipe est à votre écoute pour votre prochain événement à Dakar.</p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <a href="mailto:hello@monsolly.com" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3A3C9] px-6 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">Nous écrire <ArrowUpRight size={17}/></a>
-          <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#1E151B]">Instagram <ArrowUpRight size={17}/></a>
+          <a href="https://www.instagram.com/mon_solly/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#1E151B]">Instagram <ArrowUpRight size={17}/></a>
         </div>
       </section>
     </div>
