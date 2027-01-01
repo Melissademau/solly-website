@@ -19,7 +19,7 @@ export function AnnouncementBar() {
   return (
     <div className="fixed inset-x-0 top-0 z-[60] flex h-10 items-center overflow-hidden bg-black text-white">
       <Link
-        href="/reservation"
+        href="/#reservation"
         aria-label="Réservations pour 2027 ouvertes. La beauté en bouchées. Réserver."
         className="group block w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
       >
