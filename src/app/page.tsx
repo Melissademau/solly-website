@@ -2,217 +2,233 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { useBooking } from '@/context/BookingContext';
+import { ArrowRight, ArrowUpRight, Check, Clock3, Users } from 'lucide-react';
+import { GamifiedBookingFlow } from '@/components/booking/GamifiedBookingFlow';
+import { useBooking, ExperienceId } from '@/context/BookingContext';
 
-const offers = [
+const services: {
+  id: ExperienceId;
+  number: string;
+  title: string;
+  description: string;
+  details: string[];
+  image: string | null;
+  alt: string;
+}[] = [
   {
-    number: '01',
-    title: 'Mini pancakes',
-    description: 'Mini pancakes préparés en live, avec sauces et toppings selon vos envies.',
-    details: 'Préparation en live · Service par l’équipe',
-    image: '/images/mini-pancakes/pancakes-preview.webp',
-    alt: 'Mini pancakes Solly',
-    anchor: 'mini-pancakes',
+    id: 'mini-pancakes', number: '01', title: 'Mini Pancakes Bar',
+    description: 'Des mini pancakes moelleux, préparés en live et servis avec des sauces et toppings gourmands.',
+    details: ['Préparation en live', 'Sauces et toppings au choix'],
+    image: '/images/mini-pancakes/pancakes-preview.webp', alt: 'Mini pancakes Solly',
   },
   {
-    number: '02',
-    title: 'Croffles',
-    description: 'Croissants gaufrés et caramélisés, servis avec de délicieuses garnitures.',
-    details: 'Service gourmand · Options sur devis',
-    image: '/images/croffles/croffle-preview.webp',
-    alt: 'Croffle gourmand Solly',
-    anchor: 'croffles',
+    id: 'croffles', number: '02', title: 'Croffles Bar',
+    description: 'Le croissant revisité : gaufré, doré et caramélisé, accompagné de garnitures gourmandes.',
+    details: ['Service par notre équipe', 'Garnitures selon la formule'],
+    image: '/images/croffles/croffle-preview.webp', alt: 'Croffles Solly',
   },
   {
-    number: '03',
-    title: 'Cake Bar',
-    description: 'Une expérience à composer avec sauces, gourmandises et toppings.',
-    details: 'Bar personnalisé · Service par l’équipe',
-    image: '/images/solly-assets/01-accueil/cake-bar-preview.png',
-    alt: 'Cake Bar Solly',
-    anchor: 'cake-bar',
+    id: 'cake-bar', number: '03', title: 'Cake Bar',
+    description: 'Une sélection de douceurs à personnaliser avec des sauces et toppings, selon l’univers de votre fête.',
+    details: ['Présentation soignée', 'Garnitures personnalisables'],
+    image: '/images/solly-assets/01-accueil/cake-bar-preview.png', alt: 'Cake Bar Solly',
+  },
+  {
+    id: 'barbe-a-papa', number: '04', title: 'Barbe à papa',
+    description: 'Une douceur incontournable confectionnée devant vos invités pour une touche festive.',
+    details: ['Préparation sur place', 'Animation sucrée'],
+    image: null, alt: '',
+  },
+  {
+    id: 'boissons', number: '05', title: 'Bar à boissons',
+    description: 'Une sélection de jus et boissons fraîches pour accompagner votre réception.',
+    details: ['Service des boissons', 'Sélection sur devis'],
+    image: '/images/solly-assets/03-boissons/boissons-trio.webp', alt: 'Boissons fraîches Solly',
+  },
+  {
+    id: 'mini-croissants', number: '06', title: 'Mini croissants',
+    description: 'De petites bouchées feuilletées pour varier les plaisirs de vos invités.',
+    details: ['Format à partager', 'En complément sur devis'],
+    image: null, alt: '',
   },
 ];
 
 const eventTypes = [
-  {
-    number: '01',
-    title: 'Mariages',
-    description: 'Une touche gourmande pour votre plus beau jour.',
-    tone: 'bg-[#F8E8EC]',
-  },
-  {
-    number: '02',
-    title: 'Anniversaires',
-    description: 'Des douceurs à partager, des souvenirs à créer.',
-    tone: 'bg-[#FBF0DE]',
-  },
-  {
-    number: '03',
-    title: 'Entreprises',
-    description: 'Des expériences gourmandes qui marquent les esprits.',
-    tone: 'bg-[#EFE6E6]',
-  },
-  {
-    number: '04',
-    title: 'Événements privés',
-    description: 'Baby showers, brunchs et moments entre proches.',
-    tone: 'bg-[#F7E8DE]',
-  },
+  { number: '01', title: 'Mariages', eventType: 'Mariage', description: 'Une touche gourmande pour votre plus beau jour.', tone: 'bg-[#F8E8EC]' },
+  { number: '02', title: 'Anniversaires', eventType: 'Anniversaire', description: 'Des douceurs à partager, des souvenirs à créer.', tone: 'bg-[#FBF0DE]' },
+  { number: '03', title: 'Entreprises', eventType: 'Événement d’entreprise', description: 'Des expériences gourmandes qui marquent les esprits.', tone: 'bg-[#EFE6E6]' },
+  { number: '04', title: 'Événements privés', eventType: 'Autre événement', description: 'Baby showers, brunchs et moments entre proches.', tone: 'bg-[#F7E8DE]' },
 ];
 
 const gallerySlots = ['Nos instants gourmands', 'Des détails qui comptent', 'De beaux souvenirs', 'Un moment à partager', 'Votre événement, notre touche'];
 
 export default function HomePage() {
-  const { openBooking } = useBooking();
+  const { setFormData } = useBooking();
+
+  const preselectService = (id: ExperienceId) => {
+    setFormData(prev => ({
+      ...prev,
+      selectedExperiences: [id],
+      selectedBars: [id],
+      mainBar: id,
+    }));
+  };
+
+  const preselectEvent = (eventType: string) => {
+    setFormData(prev => ({ ...prev, eventType }));
+  };
 
   return (
-    <div className="min-h-screen bg-white text-[#242424]">
-      <section className="relative isolate mx-3 mt-4 flex min-h-[620px] items-center overflow-hidden rounded-[26px] bg-[#241a1c] py-16 text-white sm:mx-5 sm:mt-5 sm:min-h-[690px] sm:rounded-[32px] lg:mx-8 lg:min-h-[730px] lg:rounded-[36px]">
-        {/* Photo temporaire : sera remplacée par la photo définitive du chariot Solly. */}
-        <Image
-          src="/images/solly-assets/01-accueil/hero-cart.webp"
-          alt="Chariot gourmand Solly lors d'un événement"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+    <div className="min-h-screen bg-white text-[#242124]">
+      <section id="accueil" className="relative isolate mx-3 mt-4 flex min-h-[580px] scroll-mt-36 items-center overflow-hidden rounded-[26px] bg-[#241a1c] py-16 text-white sm:mx-5 sm:mt-5 sm:min-h-[650px] sm:rounded-[32px] lg:mx-8 lg:min-h-[690px] lg:rounded-[36px]">
+        {/* Photo provisoire : à remplacer lorsque la photo finale du chariot sera choisie. */}
+        <Image src="/images/solly-assets/01-accueil/hero-cart.webp" alt="Chariot gourmand Solly lors d'un événement" fill priority sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20 lg:from-black/80 lg:via-black/45 lg:to-transparent" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-[1330px] px-6 sm:px-10 lg:px-11">
           <div className="max-w-[660px] lg:ml-[7%]">
-            <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#F3A3C9] sm:text-xs">
-              Événements
-            </p>
+            <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.25em] text-[#F3A3C9] sm:text-xs">Événements</p>
             <h1 className="max-w-[690px] text-[clamp(2.85rem,5.25vw,5.35rem)] font-bold leading-[1.04] tracking-[-0.045em]">
               Invitez Solly<br className="hidden sm:block" /> à votre <span className="text-[#F3A3C9]">événement.</span>
             </h1>
             <p className="mt-7 max-w-[530px] text-[15px] leading-7 text-white/95 sm:text-[17px] sm:leading-8">
               Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
-            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink hover:text-white sm:text-base">
-              Réserver <ArrowRight size={19}/>
-            </Link>
+            <a href="#reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink hover:text-white sm:text-base">Réserver <ArrowRight size={19}/></a>
             <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-14 sm:text-sm">
-              <span className="border-l-2 border-solly-pink pl-4"><strong>20–200+</strong> invités</span>
-              <span className="border-l-2 border-solly-pink pl-4">Servi par notre équipe</span>
-              <span className="border-l-2 border-solly-pink pl-4">Dakar &amp; alentours</span>
+              <span className="border-l-2 border-[#F3A3C9] pl-4"><strong>20–200+</strong> invités</span>
+              <span className="border-l-2 border-[#F3A3C9] pl-4">Servi par notre équipe</span>
+              <span className="border-l-2 border-[#F3A3C9] pl-4">Dakar &amp; alentours</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="evenements" className="scroll-mt-36 bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-12">
-          <div className="mb-12 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+      <section id="evenements" className="scroll-mt-36 bg-white py-16 sm:py-22">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-10 lg:px-12">
+          <div className="mb-9 flex flex-col gap-5 md:mb-11 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-solly-pink">Pour chaque célébration</p>
-              <h2 className="max-w-[740px] text-[clamp(2.5rem,5vw,4.2rem)] font-semibold leading-[1.08] tracking-[-0.045em]">
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Pour chaque célébration</p>
+              <h2 className="max-w-[700px] text-[clamp(2.25rem,4vw,3.55rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
                 Quel événement <span className="text-solly-pink">préparez-vous&nbsp;?</span>
               </h2>
             </div>
-            <p className="max-w-[330px] text-[15px] leading-7 text-[#666]">À chaque occasion, sa petite touche de gourmandise. Solly s'invite à vos moments précieux.</p>
+            <p className="max-w-[315px] text-sm leading-7 text-[#666]">À chaque occasion, sa petite touche de gourmandise. Solly s’invite à vos moments précieux.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {eventTypes.map((event) => (
-              <Link key={event.number} href="/evenements" className="group relative isolate flex aspect-[3/4] min-h-[310px] flex-col justify-end overflow-hidden rounded-[26px] bg-[#F7F1EE] p-6 text-[#242424] transition-transform duration-300 hover:-translate-y-1">
-                <div className={`absolute inset-0 ${event.tone}`} aria-hidden="true" />
-                <div className="absolute -right-14 -top-8 h-[75%] w-[100%] rounded-full border-[28px] border-white/45 transition-transform duration-500 group-hover:scale-105" aria-hidden="true" />
-                <div className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-xs font-bold">{event.number}</div>
-                <span className="relative mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-[#5E5253]">Votre événement, notre touche</span>
-                <h3 className="relative text-[25px] font-semibold leading-tight tracking-[-0.04em]">{event.title}</h3>
-                <p className="relative mt-3 max-w-[215px] text-[13px] leading-[1.6] text-[#514A4A]">{event.description}</p>
-                <span className="relative mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E1B1C] text-white transition-colors group-hover:bg-solly-pink" aria-label="Découvrir les événements"><ArrowUpRight size={18}/></span>
-              </Link>
+            {eventTypes.map(event => (
+              <a key={event.number} href="#reservation" onClick={() => preselectEvent(event.eventType)} className={`group flex min-h-[225px] flex-col rounded-[23px] p-5 transition-transform duration-300 hover:-translate-y-1 ${event.tone}`}>
+                <span className="mb-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-xs font-semibold">{event.number}</span>
+                <h3 className="mt-5 text-[22px] font-semibold leading-tight tracking-[-0.03em]">{event.title}</h3>
+                <p className="mt-2 text-[13px] leading-5 text-[#514A4A]">{event.description}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-solly-pink">Préparer mon événement <ArrowUpRight size={15}/></span>
+              </a>
             ))}
           </div>
-          <p className="mt-4 text-xs text-[#8C8585]">Des visuels d'événements pourront être ajoutés à ces cartes par la suite.</p>
         </div>
       </section>
 
-      <section id="offres" className="scroll-mt-36 bg-[#FAF8F7] py-20 sm:py-28">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16">
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">Nos expériences gourmandes</p>
-              <h2 className="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">À chaque envie,<br /><span className="text-solly-pink">sa petite douceur.</span></h2>
-            </div>
-            <p className="max-w-sm text-sm leading-7 text-[#666]">Des chariots gourmands, une équipe au service de vos invités et des prestations adaptées à chaque célébration.</p>
+      <section id="offres" className="scroll-mt-36 bg-[#FAF8F7] py-16 sm:py-22">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-10 lg:px-12">
+          <div className="mb-10 max-w-[690px]">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Nos offres</p>
+            <h2 className="text-[clamp(2.3rem,4.2vw,3.8rem)] font-semibold leading-[1.08] tracking-[-0.045em]">Notre carte <span className="text-solly-pink">événementielle.</span></h2>
+            <p className="mt-4 max-w-[630px] text-sm leading-7 text-[#665F62] sm:text-[15px]">Choisissez une ou plusieurs expériences gourmandes. Notre équipe adapte la prestation au nombre d’invités, à la durée du service et à votre événement.</p>
           </div>
-          <div className="grid gap-7 md:grid-cols-2">
-            {offers.slice(0, 2).map((offer) => (
-              <Link href={`/experiences#${offer.anchor}`} key={offer.title} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#F6F3F0]">
-                  <Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-2 text-xs font-semibold">{offer.number}</span>
+          <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {services.map(service => (
+              <article id={service.id} key={service.id} className="group flex h-full scroll-mt-36 flex-col overflow-hidden rounded-[22px] border border-[#ECE7E6] bg-white shadow-[0_6px_24px_rgba(27,20,20,0.035)]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F8F1EF]">
+                  {service.image ? (
+                    <Image src={service.image} alt={service.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  ) : (
+                    <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#F9F4F2] text-center">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9F838B]">Solly</span>
+                      <span className="text-xs text-[#9E9194]">Photo à venir</span>
+                    </div>
+                  )}
+                  <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold">{service.number}</span>
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-3 px-3 pb-3">
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-[-0.03em]">{offer.title}</h3>
-                    <p className="mt-2 max-w-sm text-sm leading-6 text-[#666]">{offer.description}</p>
-                    <p className="mt-4 text-xs font-semibold text-solly-pink">{offer.details}</p>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="text-[22px] font-semibold leading-[1.15] tracking-[-0.035em]">{service.title}</h3>
+                  <p className="mt-2 min-h-[66px] text-[13px] leading-[1.6] text-[#615B5D]">{service.description}</p>
+                  <div className="mt-4 space-y-2 border-t border-[#EEE8E8] pt-4">
+                    {service.details.map(detail => (
+                      <div key={detail} className="flex items-start gap-2 text-[12px] leading-5 text-[#4C4749]">
+                        <Check size={15} className="mt-0.5 shrink-0 text-solly-pink" />{detail}
+                      </div>
+                    ))}
                   </div>
-                  <ArrowUpRight className="mt-1 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" size={20} />
+                  <div className="mt-auto">
+                    <div className="mt-4 flex items-center gap-4 rounded-[13px] bg-[#FAF7F7] px-3 py-3 text-[11px] text-[#625A5D]">
+                      <span className="inline-flex items-center gap-1.5"><Users size={14} className="text-solly-pink"/> Invités sur devis</span>
+                      <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-solly-pink"/> Durée à définir</span>
+                    </div>
+                    <a href="#reservation" onClick={() => preselectService(service.id)} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3A3C9] px-5 text-[13px] font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">Demander un devis <ArrowUpRight size={16}/></a>
+                  </div>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
-          <div className="mt-12 text-center">
-            <Link href="/experiences" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#242424] px-6 text-sm font-semibold transition-colors hover:bg-[#242424] hover:text-white">Découvrir nos prestations <ArrowUpRight size={16}/></Link>
-          </div>
+          <p className="mt-5 text-xs leading-6 text-[#837A7D]">Les tarifs et la durée de service sont adaptés à votre demande. Les visuels manquants seront remplacés par nos photos.</p>
         </div>
       </section>
 
-      <section id="galerie" className="scroll-mt-36 bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+      <section id="galerie" className="scroll-mt-36 bg-white py-16 sm:py-22">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-10 lg:px-12">
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">La galerie Solly</p>
-              <h2 className="text-4xl tracking-[-0.045em] sm:text-6xl">Des instants <span className="text-solly-pink">à croquer.</span></h2>
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Galerie Solly</p>
+              <h2 className="text-[clamp(2.3rem,4vw,3.55rem)] font-semibold leading-[1.08] tracking-[-0.04em]">Des instants <span className="text-solly-pink">à croquer.</span></h2>
             </div>
-            <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Suivez-nous sur Instagram <ArrowUpRight size={16}/></a>
+            <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Voir Instagram <ArrowUpRight size={16}/></a>
           </div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {gallerySlots.map((label, index) => (
-              <div key={label} className={`relative flex items-center justify-center overflow-hidden rounded-[22px] border border-[#E8E6E2] bg-white ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
-                <div className="flex flex-col items-center gap-3 px-4 text-center text-[#aaa]">
-                  <span className="h-7 w-7 rounded-full border border-[#D5CED0]" aria-hidden="true"/>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.16em] sm:text-xs">{label}</span>
-                </div>
-                <span className="absolute bottom-3 right-3 text-[9px] uppercase tracking-[0.12em] text-[#aaa]">Photo à venir</span>
+              <div key={label} className={`relative flex items-center justify-center overflow-hidden rounded-[20px] border border-[#E8E6E2] bg-[#FBF9F8] ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
+                <span className="max-w-[170px] px-4 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-[#A59A9E]">{label}</span>
+                <span className="absolute bottom-3 right-3 text-[9px] uppercase tracking-[0.1em] text-[#AAA]">Photo à venir</span>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-xs text-[#777]">Des emplacements réservés à nos prochaines photos d’événements.</p>
         </div>
       </section>
 
-      <section id="notre-histoire" className="scroll-mt-36 bg-[#FAF8F7] py-24 sm:py-32">
-        <div className="mx-auto grid max-w-[1250px] gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
-          <div className="flex min-h-[420px] items-center justify-center rounded-[28px] bg-[#F9F4F2] px-8 py-12">
-            <div className="max-w-sm text-center">
-              
-              <p className="mt-6 font-display text-[44px] font-semibold leading-tight text-solly-pink">La beauté<br/>en bouchées.</p>
-              <p className="mt-7 text-xs font-medium uppercase tracking-[0.25em]">Solly · Dakar</p>
-            </div>
+      <section id="notre-histoire" className="scroll-mt-36 bg-[#FAF8F7] py-16 sm:py-22">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-12">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[#F9F4F2]">
+            <Image src="/images/solly-assets/05-experience/femmes-chariot.png" alt="L’équipe et le chariot gourmand Solly" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <div>
-            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">Notre histoire</p>
-            <h2 className="text-4xl leading-[1.12] tracking-[-0.045em] sm:text-6xl">Les petites attentions font les grands souvenirs.</h2>
-            <p className="mt-8 text-base leading-8 text-[#555]">Chez Solly, nous croyons que les plus beaux moments se cachent aussi dans les détails. Une jolie présentation, une douceur partagée, un sourire autour du chariot…</p>
-            <p className="mt-4 text-base leading-8 text-[#555]">C’est avec cette envie de rendre les célébrations encore plus chaleureuses que Solly prend vie à Dakar. Nous imaginons des expériences gourmandes simples, soignées et pleines de joie.</p>
-            <p className="mt-10 font-handwriting text-4xl text-solly-pink">Avec Amour, Mélissa</p>
-            <Link href="/notre-histoire" className="mt-8 inline-flex items-center gap-2 border-b border-[#222] pb-1 text-sm font-semibold">Découvrir notre histoire <ArrowUpRight size={16}/></Link>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-solly-pink">Notre histoire</p>
+            <h2 className="text-[clamp(2.3rem,3.9vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.045em]">Les petites attentions font les <span className="text-solly-pink">grands souvenirs.</span></h2>
+            <p className="mt-5 text-[15px] leading-8 text-[#555]">Chez Solly, nous croyons que les plus beaux moments se cachent aussi dans les détails. Une jolie présentation, une douceur partagée, un sourire autour du chariot…</p>
+            <p className="mt-3 text-[15px] leading-8 text-[#555]">À Dakar, notre équipe prépare et sert des expériences gourmandes pour accompagner vos célébrations.</p>
+            <p className="mt-6 font-handwriting text-[36px] text-solly-pink">Avec Amour, Mélissa</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-3 mb-5 rounded-[26px] bg-[#1B1B1B] px-5 py-20 text-center text-white sm:mx-5 sm:rounded-[34px] sm:py-28 lg:mx-8">
-        <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">Votre prochain événement</p>
-        <h2 className="mx-auto max-w-3xl text-4xl leading-[1.1] tracking-[-0.045em] sm:text-6xl">On apporte la gourmandise. Vous créez les souvenirs.</h2>
-        <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-white/70">Anniversaire, réception ou événement d’entreprise : racontez-nous votre idée et imaginons la suite ensemble.</p>
-        <button type="button" onClick={() => openBooking()} className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-8 text-sm font-semibold text-black transition-colors hover:bg-[#F3A3C9]">Demander une réservation <ArrowUpRight size={17}/></button>
+      <section id="reservation" className="scroll-mt-36 bg-white py-16 sm:py-22">
+        <div className="mx-auto max-w-[930px] px-5 sm:px-10">
+          <div className="mb-9 text-center">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Réservations 2027</p>
+            <h2 className="text-[clamp(2.3rem,4.5vw,3.8rem)] font-semibold leading-[1.08] tracking-[-0.045em]">Parlons de <span className="text-solly-pink">votre événement.</span></h2>
+            <p className="mx-auto mt-4 max-w-[660px] text-sm leading-7 text-[#665F62] sm:text-[15px]">Date, lieu, nombre d’invités et expériences souhaitées : partagez les détails avec notre équipe pour recevoir une proposition adaptée.</p>
+          </div>
+          <div className="overflow-hidden rounded-[24px] border border-[#EEE8E8] bg-[#FAF8F7] p-3 sm:p-6">
+            <GamifiedBookingFlow isInline={true}/>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-36 mx-3 mb-5 rounded-[26px] bg-[#1B1B1B] px-6 py-13 text-center text-white sm:mx-5 sm:rounded-[34px] sm:py-16 lg:mx-8">
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/65">Restons en contact</p>
+        <h2 className="mx-auto max-w-3xl text-[clamp(2rem,4vw,3.6rem)] font-semibold leading-[1.1] tracking-[-0.04em]">La beauté en bouchées.</h2>
+        <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-white/75">Une question sur une prestation ? Notre équipe est à votre écoute pour votre prochain événement à Dakar.</p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="mailto:hello@monsolly.com" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F3A3C9] px-6 text-sm font-bold text-[#1E151B] transition-colors hover:bg-solly-pink hover:text-white">Nous écrire <ArrowUpRight size={17}/></a>
+          <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-6 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#1E151B]">Instagram <ArrowUpRight size={17}/></a>
+        </div>
       </section>
     </div>
   );
