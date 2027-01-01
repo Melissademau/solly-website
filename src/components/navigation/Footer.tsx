@@ -23,7 +23,7 @@ export function Footer() {
         <div>
           <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">Restons en contact</h2>
           <div className="flex flex-col items-start gap-4 text-sm">
-            <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-solly-pink">Instagram <ArrowUpRight size={15}/></a>
+            <a href="https://www.instagram.com/mon_solly/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-solly-pink">Instagram <ArrowUpRight size={15}/></a>
             <a href="mailto:hello@monsolly.com" className="inline-flex items-center gap-2 hover:text-solly-pink"><Mail size={17}/> hello@monsolly.com</a>
             <span className="text-[#666]">Dakar, Sénégal</span>
           </div>
