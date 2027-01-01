@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Sparkles,
   CheckCircle2,
   Building2,
   Briefcase,
@@ -24,9 +23,8 @@ import {
   Handshake,
   Loader2,
   ShieldCheck,
-  Star,
 } from 'lucide-react';
-import { Sparkle, ScallopEdge, SollyLogo } from '@/components/ui/Doodles';
+import { SollyLogo } from '@/components/ui/Doodles';
 
 const B2B_BADGES = [
   'Agences événementielles',
@@ -59,7 +57,7 @@ const ADVANTAGES = [
     num: '03',
     title: 'Plusieurs expériences gourmandes',
     description:
-      'Mini pancakes, croffles, cake bar, charcuterie… une offre modulable selon le format de votre opération, en sucré comme en salé.',
+      'Mini pancakes, croffles, cake bar, barbe à papa et boissons : une offre modulable selon le format de votre opération.',
     icon: Utensils,
     bg: 'bg-[#FAF7F2]',
     border: 'border-solly-border',
@@ -101,7 +99,8 @@ const EXPERIENCES_OPTIONS = [
   { id: 'mini-pancakes', label: 'Mini Pancakes' },
   { id: 'croffles', label: 'Croffles' },
   { id: 'cake-bar', label: 'Cake Bar' },
-  { id: 'charcuterie', label: 'Bar à Charcuterie' },
+  { id: 'barbe-a-papa', label: 'Barbe à papa' },
+  { id: 'mini-croissants', label: 'Mini croissants' },
   { id: 'boissons', label: 'Bar à Boissons fraîches' },
 ];
 
@@ -244,11 +243,11 @@ export default function PartenairesPage() {
 
               {/* Title with Sparkle */}
               <div className="relative mb-4 inline-block">
-                <h1 className="font-display font-black text-4xl sm:text-6xl lg:text-[68px] text-solly-charcoal leading-[1.05] tracking-tight">
+                <h1 className="font-display font-semibold text-[clamp(2.6rem,4.7vw,4.6rem)] text-solly-charcoal leading-[1.05] tracking-tight">
                   Solly pour les pros
                 </h1>
                 <div className="absolute top-0 -right-7 sm:-right-9 text-solly-pink select-none pointer-events-none">
-                  <Sparkle size={30} color="#DE1B52" />
+                  
                 </div>
               </div>
 
@@ -308,14 +307,14 @@ export default function PartenairesPage() {
                   priority
                   className="w-full h-auto object-cover"
                 />
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-solly-border shadow-md flex items-center justify-between">
+                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-[24px] p-3.5 border border-solly-border shadow-md flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-xs font-bold text-solly-charcoal">
                       Façades & packaging personnalisables à votre charte
                     </span>
                   </div>
-                  <span className="text-[11px] font-extrabold text-solly-pink">Dakar</span>
+                  <span className="text-[11px] font-semibold text-solly-pink">Dakar</span>
                 </div>
               </div>
             </motion.div>
@@ -325,10 +324,10 @@ export default function PartenairesPage() {
 
       {/* 2. RIBBON SEPARATOR */}
       <section className="relative w-full">
-        <ScallopEdge color="#FFD233" height={12} />
-        <div className="bg-solly-yellow py-3 px-4">
+        
+        <div className="bg-[#FAF7F7] py-3 px-4">
           <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-bold text-solly-charcoal tracking-wide text-center">
-            <Sparkle size={14} color="#2E1C14" />
+            
             <span>Clé en main</span>
             <span className="text-solly-charcoal/40 hidden sm:inline">•</span>
             <span>Production minute sur place</span>
@@ -336,7 +335,7 @@ export default function PartenairesPage() {
             <span>Esthétique & photogénique</span>
             <span className="text-solly-charcoal/40 hidden sm:inline">•</span>
             <span>Équipe dédiée</span>
-            <Sparkle size={14} color="#2E1C14" />
+            
           </div>
         </div>
       </section>
@@ -346,10 +345,10 @@ export default function PartenairesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-solly-pink-soft text-solly-pink mb-3">
-              <Star className="w-3.5 h-3.5 fill-solly-pink text-solly-pink" />
+              
               L’atout Solly
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-black text-solly-charcoal tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-display font-semibold text-solly-charcoal tracking-tight">
               Pourquoi travailler avec Solly ?
             </h2>
             <p className="mt-3 text-sm sm:text-base text-solly-muted font-medium">
@@ -367,15 +366,15 @@ export default function PartenairesPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-white border border-solly-border flex items-center justify-center text-solly-pink shadow-2xs">
+                      <div className="w-12 h-12 rounded-[24px] bg-white border border-solly-border flex items-center justify-center text-solly-pink shadow-2xs">
                         <IconComp className="w-6 h-6" />
                       </div>
-                      <span className="font-display font-black text-xl text-solly-charcoal/30">
+                      <span className="font-display font-semibold text-xl text-solly-charcoal/30">
                         {adv.num}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-extrabold text-lg sm:text-xl text-solly-charcoal mb-2.5">
+                    <h3 className="font-display font-semibold text-lg sm:text-xl text-solly-charcoal mb-2.5">
                       {adv.title}
                     </h3>
 
@@ -397,7 +396,7 @@ export default function PartenairesPage() {
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-solly-yellow/30 text-solly-charcoal mb-3">
               Cas d'usages
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-black text-solly-charcoal tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-display font-semibold text-solly-charcoal tracking-tight">
               Des formats adaptés à chaque projet
             </h2>
             <p className="mt-3 text-sm sm:text-base text-solly-muted font-medium">
@@ -409,10 +408,10 @@ export default function PartenairesPage() {
             {PROJECT_TYPES.map((type) => (
               <div
                 key={type.label}
-                className="bg-white rounded-2xl p-4 sm:p-5 border border-solly-border text-center flex flex-col items-center justify-center gap-2 hover:border-solly-pink/40 hover:shadow-2xs transition-all"
+                className="bg-white rounded-[24px] p-4 sm:p-5 border border-solly-border text-center flex flex-col items-center justify-center gap-2 hover:border-solly-pink/40 hover:shadow-2xs transition-all"
               >
                 <span className="text-2xl sm:text-3xl mb-0.5">{type.icon}</span>
-                <span className="font-display font-extrabold text-xs sm:text-sm text-solly-charcoal leading-tight">
+                <span className="font-display font-semibold text-xs sm:text-sm text-solly-charcoal leading-tight">
                   {type.label}
                 </span>
               </div>
@@ -421,7 +420,7 @@ export default function PartenairesPage() {
 
           {/* Visual Gallery Preview */}
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xs border border-solly-border">
+            <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden shadow-2xs border border-solly-border">
               <Image
                 src="/images/mini-pancakes/pancakes-preview.webp"
                 alt="Mini Pancakes en événement d'entreprise"
@@ -433,7 +432,7 @@ export default function PartenairesPage() {
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xs border border-solly-border">
+            <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden shadow-2xs border border-solly-border">
               <Image
                 src="/images/croffles/croffle-preview.webp"
                 alt="Croffles croustillants pour pop-up"
@@ -445,7 +444,7 @@ export default function PartenairesPage() {
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xs border border-solly-border">
+            <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden shadow-2xs border border-solly-border">
               <Image
                 src="/images/cake-bar/cake-bar-two-cakes.jpg"
                 alt="Cake Bar traiteur événementiel"
@@ -457,15 +456,15 @@ export default function PartenairesPage() {
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xs border border-solly-border">
+            <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden shadow-2xs border border-solly-border">
               <Image
-                src="/images/solly-assets/04-charcuterie/aperitif-gourmand.png"
-                alt="Bar à charcuterie pour cocktail d'entreprise"
+                src="/images/solly-assets/04-prestations gourmandes/aperitif-gourmand.png"
+                alt="Bar à prestations gourmandes pour cocktail d'entreprise"
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-3">
-                <span className="text-white text-xs font-bold">Bar Salé & Charcuterie</span>
+                <span className="text-white text-xs font-bold">Bar Salé & Gourmandises</span>
               </div>
             </div>
           </div>
@@ -477,10 +476,10 @@ export default function PartenairesPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-solly-pink-soft text-solly-pink border border-solly-pink/20 mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+              
               Devis & Échange personnalisé
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-black text-solly-charcoal tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-display font-semibold text-solly-charcoal tracking-tight">
               Vous avez un projet ? Parlons-en.
             </h2>
             <p className="mt-2.5 text-xs sm:text-base text-solly-muted font-medium max-w-lg mx-auto">
@@ -500,7 +499,7 @@ export default function PartenairesPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="font-display font-black text-2xl sm:text-3xl text-solly-pink">
+                  <h3 className="font-display font-semibold text-2xl sm:text-3xl text-solly-pink">
                     Merci ✨
                   </h3>
                   <p className="text-sm sm:text-base text-solly-charcoal font-semibold max-w-md mx-auto leading-relaxed">
@@ -550,7 +549,7 @@ export default function PartenairesPage() {
                           setErrors({ ...errors, company: '' });
                         }}
                         placeholder="Ex: Agence Horizon, Orange, Groupe X..."
-                        className="w-full bg-white border border-solly-border rounded-2xl pl-10 pr-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
+                        className="w-full bg-white border border-solly-border rounded-[24px] pl-10 pr-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
                       />
                       <Building2 className="w-4 h-4 text-solly-charcoal/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
@@ -571,7 +570,7 @@ export default function PartenairesPage() {
                         setErrors({ ...errors, contactName: '' });
                       }}
                       placeholder="Prénom et nom"
-                      className="w-full bg-white border border-solly-border rounded-2xl px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
+                      className="w-full bg-white border border-solly-border rounded-[24px] px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
                     />
                     {errors.contactName && (
                       <p className="text-[11px] text-red-500 font-bold mt-1">{errors.contactName}</p>
@@ -590,7 +589,7 @@ export default function PartenairesPage() {
                         <select
                           value={formData.countryCode}
                           onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
-                          className="w-full bg-white border border-solly-border rounded-2xl pl-2 pr-6 py-3 text-xs font-bold text-solly-charcoal appearance-none focus:outline-none focus:border-solly-pink/60 cursor-pointer"
+                          className="w-full bg-white border border-solly-border rounded-[24px] pl-2 pr-6 py-3 text-xs font-bold text-solly-charcoal appearance-none focus:outline-none focus:border-solly-pink/60 cursor-pointer"
                         >
                           {COUNTRY_CODES.map((c) => (
                             <option key={c.country} value={c.code}>
@@ -610,7 +609,7 @@ export default function PartenairesPage() {
                             setErrors({ ...errors, phone: '' });
                           }}
                           placeholder="77 000 00 00"
-                          className="w-full bg-white border border-solly-border rounded-2xl pl-10 pr-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
+                          className="w-full bg-white border border-solly-border rounded-[24px] pl-10 pr-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
                         />
                         <Phone className="w-4 h-4 text-solly-charcoal/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       </div>
@@ -633,7 +632,7 @@ export default function PartenairesPage() {
                           setErrors({ ...errors, email: '' });
                         }}
                         placeholder="contact@entreprise.com"
-                        className="w-full bg-white border border-solly-border rounded-2xl pl-10 pr-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
+                        className="w-full bg-white border border-solly-border rounded-[24px] pl-10 pr-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60 transition-colors"
                       />
                       <Mail className="w-4 h-4 text-solly-charcoal/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     </div>
@@ -653,7 +652,7 @@ export default function PartenairesPage() {
                       <select
                         value={formData.projectType}
                         onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                        className="w-full bg-white border border-solly-border rounded-2xl px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold appearance-none focus:outline-none focus:border-solly-pink/60 cursor-pointer"
+                        className="w-full bg-white border border-solly-border rounded-[24px] px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold appearance-none focus:outline-none focus:border-solly-pink/60 cursor-pointer"
                       >
                         {PROJECT_TYPES.map((t) => (
                           <option key={t.label} value={t.label}>
@@ -676,7 +675,7 @@ export default function PartenairesPage() {
                         min={new Date().toISOString().split('T')[0]}
                         value={formData.eventDate}
                         onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
-                        className="w-full bg-white border border-solly-border rounded-2xl px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60"
+                        className="w-full bg-white border border-solly-border rounded-[24px] px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60"
                       />
                       <Calendar className="w-4 h-4 text-solly-charcoal/60 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
@@ -695,7 +694,7 @@ export default function PartenairesPage() {
                     value={formData.guestCount}
                     onChange={(e) => setFormData({ ...formData, guestCount: e.target.value })}
                     placeholder="Ex: 50, 100, 250..."
-                    className="w-full bg-white border border-solly-border rounded-2xl px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60"
+                    className="w-full bg-white border border-solly-border rounded-[24px] px-3.5 py-3 text-base sm:text-sm text-solly-charcoal font-semibold focus:outline-none focus:border-solly-pink/60"
                   />
                 </div>
 
@@ -736,7 +735,7 @@ export default function PartenairesPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Lieu de l’événement, durée, objectifs particuliers ou attentes spécifiques..."
-                    className="w-full bg-white border border-solly-border rounded-2xl p-3.5 text-base sm:text-sm text-solly-charcoal font-medium focus:outline-none focus:border-solly-pink/60 resize-none"
+                    className="w-full bg-white border border-solly-border rounded-[24px] p-3.5 text-base sm:text-sm text-solly-charcoal font-medium focus:outline-none focus:border-solly-pink/60 resize-none"
                   />
                 </div>
 
