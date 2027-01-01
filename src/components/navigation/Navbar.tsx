@@ -28,7 +28,7 @@ export function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`whitespace-nowrap rounded-full px-4 py-3 text-[14px] font-bold tracking-[-0.02em] transition-colors hover:bg-solly-pink-soft hover:text-solly-pink ${featured ? 'bg-solly-pink-soft text-[#211A1D]' : 'text-[#272327]'}`}
+              className={`whitespace-nowrap rounded-full px-4 py-3 text-[14px] font-bold tracking-[-0.02em] transition-colors hover:bg-solly-pink-soft hover:text-solly-pink ${(pathname === '/experiences' && href === '/experiences') || (featured && pathname === '/') ? 'bg-solly-pink-soft text-[#211A1D]' : 'text-[#272327]'}`}
             >
               {label}
             </Link>
@@ -45,8 +45,8 @@ export function Navbar() {
       </div>
       {open && <nav id="solly-mobile-nav" aria-label="Navigation mobile" className="flex flex-col gap-1 border-t border-[#eee] bg-white px-5 py-5 lg:hidden">
         <Link href="/" onClick={() => setOpen(false)} className="rounded-full px-5 py-3 text-sm font-bold">Accueil</Link>
-        {links.map(({href,label,featured}) => <Link key={href} href={href} onClick={() => setOpen(false)} className={`rounded-full px-5 py-3 text-sm font-bold ${featured ? 'bg-solly-pink-soft' : ''}`}>{label}</Link>)}
-        <Link href="/reservation" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-black px-5 py-3 text-center text-sm font-bold text-white">Réserver mon événement</Link>
+        {links.map(({href,label,featured}) => <Link key={href} href={href} onClick={() => setOpen(false)} className={`rounded-full px-5 py-3 text-sm font-bold ${(pathname === '/experiences' && href === '/experiences') || (featured && pathname === '/') ? 'bg-solly-pink-soft' : ''}`}>{label}</Link>)}
+        <Link href="/reservation" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-black px-5 py-3 text-center text-sm font-bold text-white">Réserver</Link>
       </nav>}
     </header>
   );
