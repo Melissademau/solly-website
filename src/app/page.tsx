@@ -42,9 +42,9 @@ export default function HomePage() {
       <section className="relative overflow-hidden pt-36 pb-16 sm:pt-40 sm:pb-24 lg:pt-44">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16">
           <div className="lg:col-span-6">
-            <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#555]">Chariot gourmand & expériences événementielles · Dakar</p>
+            <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#555]">Événements</p>
             <h1 className="max-w-[720px] text-[clamp(3.2rem,7vw,7.6rem)] font-semibold leading-[0.98] tracking-[-0.06em]">
-              Des moments<br /><span className="text-solly-pink">délicieusement</span><br />inoubliables.
+              Invitez Solly<br />à votre <span className="text-solly-pink">événement.</span>
             </h1>
             <p className="mt-8 max-w-lg text-base leading-8 text-[#555] sm:text-lg">
               Solly apporte une touche gourmande à vos plus belles célébrations. Des bouchées préparées avec soin, un chariot plein de charme et le plaisir de partager.
