@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, Instagram, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useBooking } from '@/context/BookingContext';
 
 const offers = [
@@ -110,7 +110,7 @@ export default function HomePage() {
               <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">La galerie Solly</p>
               <h2 className="text-4xl tracking-[-0.045em] sm:text-6xl">Les beaux instants.</h2>
             </div>
-            <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold"><Instagram size={17}/> Suivez-nous sur Instagram <ArrowUpRight size={16}/></a>
+            <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Suivez-nous sur Instagram <ArrowUpRight size={16}/></a>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {gallerySlots.map((label, index) => (
