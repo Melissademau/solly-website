@@ -230,13 +230,13 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-3 items-center gap-3 sm:gap-6">
             <div className="flex min-h-[112px] items-center justify-center rounded-[20px] border border-[#F0E9EB] bg-[#FCFAFA] px-2 py-6 sm:min-h-[152px] sm:px-6">
-              <span className="text-center font-display text-[clamp(13px,2.2vw,25px)] font-bold tracking-[-0.035em] text-[#3A3437]">Vougaland</span>
+              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38oPfhGRe6g0vgAq69KTiVhKzf0/fc822b01-2608-4347-8d7c-a9e9abd8d89b.jpg" alt="Logo officiel de Vougaland" loading="lazy" className="h-[78px] w-[78px] rounded-[12px] object-contain sm:h-[112px] sm:w-[112px]" />
             </div>
             <div className="flex min-h-[112px] items-center justify-center rounded-[20px] border border-[#F0E9EB] bg-[#FCFAFA] px-2 py-4 sm:min-h-[152px] sm:px-6">
               <img src="https://images.squarespace-cdn.com/content/v1/5ffecab24238c72aaf3d2c35/51579208-1729-490d-86e3-ce052e587954/DWG%2B-%2Blogo1.png" alt="Logo officiel du Dakar Women's Group (DWG)" loading="lazy" className="h-[66px] w-auto max-w-full object-contain sm:h-[96px]" />
             </div>
             <div className="flex min-h-[112px] items-center justify-center rounded-[20px] border border-[#F0E9EB] bg-[#FCFAFA] px-2 py-6 sm:min-h-[152px] sm:px-6">
-              <span className="text-center font-display text-[clamp(13px,2.2vw,25px)] font-bold tracking-[-0.035em] text-[#3A3437]">ONE’XPO</span>
+              <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38oPfhGRe6g0vgAq69KTiVhKzf0/c54bdfaa-0eb4-40fc-b8ce-b19c6ac818ed.jpg" alt="Logo officiel de ONE’XPO" loading="lazy" className="h-[78px] w-[78px] rounded-[12px] object-contain sm:h-[112px] sm:w-[112px]" />
             </div>
           </div>
         </div>
