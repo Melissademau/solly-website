@@ -39,8 +39,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#242424]">
-      <section className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-[#241a1c] pt-36 pb-16 text-white sm:min-h-[780px] sm:pt-40 sm:pb-24 lg:min-h-[820px]">
-        {/* Photo temporaire : remplacer par la photo définitive du chariot. */}
+      <section className="relative isolate mx-3 mt-4 flex min-h-[610px] items-center overflow-hidden rounded-[24px] bg-[#241a1c] px-0 py-16 text-white sm:mx-5 sm:mt-6 sm:min-h-[690px] sm:rounded-[30px] lg:mx-8 lg:min-h-[740px] lg:rounded-[36px]">
+        {/* Photo temporaire : nous la remplacerons par la photo définitive du chariot. */}
         <Image
           src="/images/solly-assets/01-accueil/hero-cart.webp"
           alt="Chariot gourmand Solly lors d'un événement"
@@ -49,30 +49,30 @@ export default function HomePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20 lg:from-black/85 lg:via-black/55 lg:to-transparent" aria-hidden="true" />
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16">
-          <div className="max-w-[890px]">
-            <p className="mb-6 text-xs font-bold uppercase tracking-[0.3em] text-[#F5ACD1] sm:text-sm">Événements</p>
-            <h1 className="text-[clamp(3.2rem,7.5vw,7.7rem)] font-bold leading-[0.98] tracking-[-0.06em]">
-              Invitez Solly à votre <span className="text-[#F3A3C9]">événement.</span>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/20 lg:from-black/85 lg:via-black/55 lg:to-transparent" aria-hidden="true" />
+        <div className="relative z-10 mx-auto w-full max-w-[1150px] px-6 sm:px-10 lg:px-14">
+          <div className="max-w-[690px]">
+            <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-solly-pink sm:text-xs">Événements</p>
+            <h1 className="text-[clamp(2.95rem,6.1vw,6.25rem)] font-bold leading-[1.01] tracking-[-0.055em]">
+              Invitez Solly à votre <span className="text-solly-pink">événement.</span>
             </h1>
-            <p className="mt-8 max-w-[670px] text-base leading-7 text-white/90 sm:text-xl sm:leading-9">
+            <p className="mt-7 max-w-[610px] text-[15px] leading-7 text-white/95 sm:text-lg sm:leading-8">
               Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
-            <Link href="/reservation" className="mt-9 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] transition-colors hover:bg-white sm:text-base">
+            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-solly-pink px-7 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink-hover sm:text-base">
               Réserver mon événement <ArrowRight size={19}/>
             </Link>
-            <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-16 sm:text-sm">
-              <span className="border-l-2 border-[#F3A3C9] pl-4"><strong>20–200+</strong> invités</span>
-              <span className="border-l-2 border-[#F3A3C9] pl-4">Servi par notre équipe</span>
-              <span className="border-l-2 border-[#F3A3C9] pl-4">Dakar &amp; alentours</span>
+            <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-14 sm:text-sm">
+              <span className="border-l-2 border-solly-pink pl-4"><strong>20–200+</strong> invités</span>
+              <span className="border-l-2 border-solly-pink pl-4">Servi par notre équipe</span>
+              <span className="border-l-2 border-solly-pink pl-4">Dakar &amp; alentours</span>
             </div>
           </div>
         </div>
       </section>
 
       <section id="offres" className="scroll-mt-32 border-t border-[#eee] py-20 sm:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">Nos gourmandises</p>
@@ -83,9 +83,9 @@ export default function HomePage() {
           <div className="grid gap-8 md:grid-cols-3">
             {offers.map((offer) => (
               <Link href={`/experiences#${offer.anchor}`} key={offer.title} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#F6F3F0]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#F6F3F0]">
                   <Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute left-5 top-5 bg-white px-3 py-2 text-xs font-semibold">{offer.number}</span>
+                  <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-2 text-xs font-semibold">{offer.number}</span>
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-3">
                   <div>
@@ -104,7 +104,7 @@ export default function HomePage() {
       </section>
 
       <section id="galerie" className="scroll-mt-32 bg-[#F8F8F6] py-20 sm:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">La galerie Solly</p>
@@ -114,7 +114,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             {gallerySlots.map((label, index) => (
-              <div key={label} className={`relative flex items-center justify-center overflow-hidden border border-[#E8E6E2] bg-white ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
+              <div key={label} className={`relative flex items-center justify-center overflow-hidden rounded-[22px] border border-[#E8E6E2] bg-white ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
                 <div className="flex flex-col items-center gap-3 px-4 text-center text-[#aaa]">
                   <Sparkles size={index === 0 ? 32 : 21} strokeWidth={1}/>
                   <span className="text-[10px] font-medium uppercase tracking-[0.16em] sm:text-xs">{label}</span>
@@ -129,7 +129,7 @@ export default function HomePage() {
 
       <section id="notre-histoire" className="scroll-mt-32 py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1250px] gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
-          <div className="flex min-h-[420px] items-center justify-center bg-[#F9F4F2] px-8 py-12">
+          <div className="flex min-h-[420px] items-center justify-center rounded-[28px] bg-[#F9F4F2] px-8 py-12">
             <div className="max-w-sm text-center">
               <span className="text-6xl text-solly-pink">✦</span>
               <p className="mt-6 font-handwriting text-5xl leading-tight text-solly-pink">La beauté<br/>en bouchées.</p>
@@ -147,11 +147,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#1B1B1B] px-5 py-20 text-center text-white sm:py-28">
+      <section className="mx-3 mb-5 rounded-[26px] bg-[#1B1B1B] px-5 py-20 text-center text-white sm:mx-5 sm:rounded-[34px] sm:py-28 lg:mx-8">
         <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">Votre prochain événement</p>
         <h2 className="mx-auto max-w-3xl text-4xl leading-[1.1] tracking-[-0.045em] sm:text-6xl">On apporte la gourmandise. Vous créez les souvenirs.</h2>
         <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-white/70">Anniversaire, réception ou événement d’entreprise : racontez-nous votre idée et imaginons la suite ensemble.</p>
-        <button type="button" onClick={() => openBooking()} className="mt-9 inline-flex min-h-12 items-center gap-3 bg-white px-8 text-sm font-semibold text-black transition-colors hover:bg-solly-yellow">Demander une réservation <ArrowUpRight size={17}/></button>
+        <button type="button" onClick={() => openBooking()} className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-8 text-sm font-semibold text-black transition-colors hover:bg-solly-yellow">Demander une réservation <ArrowUpRight size={17}/></button>
       </section>
     </div>
   );
