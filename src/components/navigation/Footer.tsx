@@ -5,7 +5,7 @@ import { SollyLogo } from '@/components/ui/Doodles';
 export function Footer() {
   return (
     <footer className="border-t border-[#eee] bg-white text-[#242424]">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 sm:px-10 md:grid-cols-3 lg:px-16 lg:py-20">
+      <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-10 md:grid-cols-3 lg:px-16 lg:py-20">
         <div>
           <Link href="/" aria-label="Solly, accueil" className="inline-block"><SollyLogo height={42}/></Link>
           <p className="mt-5 max-w-xs text-sm leading-7 text-[#666]">Des moments à croquer, des souvenirs à garder. La beauté en bouchées, à Dakar.</p>
@@ -14,10 +14,10 @@ export function Footer() {
           <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">Explorer</h2>
           <div className="flex flex-col items-start gap-3 text-sm">
             <Link href="/#evenements" className="hover:text-solly-pink">Événements</Link>
-            <Link href="/experiences" className="hover:text-solly-pink">Nos offres</Link>
+            <Link href="/#offres" className="hover:text-solly-pink">Nos offres</Link>
             <Link href="/#galerie" className="hover:text-solly-pink">Galerie</Link>
             <Link href="/#notre-histoire" className="hover:text-solly-pink">Notre histoire</Link>
-            <Link href="/reservation" className="hover:text-solly-pink">Réservations</Link>
+            <Link href="/#reservation" className="hover:text-solly-pink">Réservations</Link>
           </div>
         </div>
         <div>
