@@ -39,8 +39,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#242424]">
-      <section className="relative isolate mx-3 mt-4 flex min-h-[610px] items-center overflow-hidden rounded-[24px] bg-[#241a1c] px-0 py-16 text-white sm:mx-5 sm:mt-6 sm:min-h-[690px] sm:rounded-[30px] lg:mx-8 lg:min-h-[740px] lg:rounded-[36px]">
-        {/* Photo temporaire : nous la remplacerons par la photo définitive du chariot. */}
+      <section className="relative isolate mx-3 mt-4 flex min-h-[620px] items-center overflow-hidden rounded-[26px] bg-[#241a1c] py-16 text-white sm:mx-5 sm:mt-5 sm:min-h-[690px] sm:rounded-[32px] lg:mx-8 lg:min-h-[730px] lg:rounded-[36px]">
+        {/* Photo temporaire : sera remplacée par la photo définitive du chariot Solly. */}
         <Image
           src="/images/solly-assets/01-accueil/hero-cart.webp"
           alt="Chariot gourmand Solly lors d'un événement"
@@ -49,17 +49,19 @@ export default function HomePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/20 lg:from-black/85 lg:via-black/55 lg:to-transparent" aria-hidden="true" />
-        <div className="relative z-10 mx-auto w-full max-w-[1150px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-[690px]">
-            <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-solly-pink sm:text-xs">Événements</p>
-            <h1 className="text-[clamp(2.95rem,6.1vw,6.25rem)] font-bold leading-[1.01] tracking-[-0.055em]">
-              Invitez Solly à votre <span className="text-solly-pink">événement.</span>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20 lg:from-black/80 lg:via-black/45 lg:to-transparent" aria-hidden="true" />
+        <div className="relative z-10 mx-auto w-full max-w-[1330px] px-6 sm:px-10 lg:px-11">
+          <div className="max-w-[850px] lg:ml-[19%]">
+            <p className="mb-6 text-[11px] font-bold uppercase tracking-[0.3em] text-solly-pink sm:text-xs">
+              Événements
+            </p>
+            <h1 className="max-w-[900px] text-[clamp(3.2rem,7vw,6.6rem)] font-bold leading-[0.99] tracking-[-0.06em]">
+              Invitez Solly<br className="hidden sm:block" /> à votre <span className="text-solly-pink">événement.</span>
             </h1>
-            <p className="mt-7 max-w-[610px] text-[15px] leading-7 text-white/95 sm:text-lg sm:leading-8">
+            <p className="mt-7 max-w-[570px] text-[15px] leading-7 text-white/95 sm:text-[19px] sm:leading-8">
               Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
-            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-solly-pink px-7 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink-hover sm:text-base">
+            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-solly-pink px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink-hover sm:text-base">
               Réserver mon événement <ArrowRight size={19}/>
             </Link>
             <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-14 sm:text-sm">
