@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Clock, ShieldCheck, AlertCircle, Phone, Mail, RotateCcw } from 'lucide-react';
-import { Sparkle } from '@/components/ui/Doodles';
 
 export const metadata: Metadata = {
   title: 'Politique de Remboursement & Annulation | Solly Dakar',
@@ -30,8 +29,8 @@ export default function PolitiqueRemboursementPage() {
 
         {/* En-tête */}
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-solly-border p-6 sm:p-10 shadow-solly-card mb-8 relative overflow-hidden">
-          <div className="flex items-center gap-2 text-xs font-display font-black uppercase tracking-widest text-solly-pink mb-3">
-            <Sparkle size={14} color="#DE1B52" />
+          <div className="flex items-center gap-2 text-xs font-display font-semibold uppercase tracking-widest text-solly-pink mb-3">
+            
             <span>TRANSPARENCE & ENGAGEMENT</span>
           </div>
 
@@ -57,7 +56,7 @@ export default function PolitiqueRemboursementPage() {
 
         {/* Tableau récapitulatif visuel */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-solly-border p-5 sm:p-6 shadow-2xs space-y-2">
+          <div className="bg-white rounded-[22px] sm:rounded-[26px] border border-solly-border p-5 sm:p-6 shadow-2xs space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Plus de 14 jours</span>
@@ -70,7 +69,7 @@ export default function PolitiqueRemboursementPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-solly-border p-5 sm:p-6 shadow-2xs space-y-2">
+          <div className="bg-white rounded-[22px] sm:rounded-[26px] border border-solly-border p-5 sm:p-6 shadow-2xs space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Entre 14j et 72h</span>
@@ -83,7 +82,7 @@ export default function PolitiqueRemboursementPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-solly-border p-5 sm:p-6 shadow-2xs space-y-2">
+          <div className="bg-white rounded-[22px] sm:rounded-[26px] border border-solly-border p-5 sm:p-6 shadow-2xs space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCECEF] text-solly-pink text-xs font-bold">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>Moins de 72 heures</span>
@@ -101,7 +100,7 @@ export default function PolitiqueRemboursementPage() {
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-solly-border p-6 sm:p-10 shadow-solly-card space-y-8 sm:space-y-10 text-solly-charcoal text-sm sm:text-base leading-relaxed">
           {/* Section 1 */}
           <section className="space-y-2">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>1.</span> Pourquoi nos réservations sont-elles soumises à un acompte ferme ?
             </h2>
             <p className="text-solly-charcoal/80">
@@ -114,11 +113,11 @@ export default function PolitiqueRemboursementPage() {
 
           {/* Section 2 */}
           <section className="space-y-3 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>2.</span> Conditions d&apos;annulation à l&apos;initiative du Client
             </h2>
             <div className="space-y-3 text-solly-charcoal/85">
-              <div className="p-4 rounded-2xl bg-solly-cream/50 border border-solly-border/70 space-y-1.5">
+              <div className="p-4 rounded-[22px] bg-solly-cream/50 border border-solly-border/70 space-y-1.5">
                 <h4 className="font-bold text-solly-charcoal text-sm sm:text-base">
                   Cas 1 : Annulation à plus de 14 jours calendaires avant l&apos;événement
                 </h4>
@@ -131,7 +130,7 @@ export default function PolitiqueRemboursementPage() {
                 </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-solly-cream/50 border border-solly-border/70 space-y-1.5">
+              <div className="p-4 rounded-[22px] bg-solly-cream/50 border border-solly-border/70 space-y-1.5">
                 <h4 className="font-bold text-solly-charcoal text-sm sm:text-base">
                   Cas 2 : Annulation entre 14 jours et 72 heures avant l&apos;événement
                 </h4>
@@ -140,7 +139,7 @@ export default function PolitiqueRemboursementPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#FCECEF]/60 border border-solly-pink/20 space-y-1.5">
+              <div className="p-4 rounded-[22px] bg-[#FCECEF]/60 border border-solly-pink/20 space-y-1.5">
                 <h4 className="font-bold text-solly-pink text-sm sm:text-base">
                   Cas 3 : Annulation à moins de 72 heures du Jour J ou absence
                 </h4>
@@ -153,7 +152,7 @@ export default function PolitiqueRemboursementPage() {
 
           {/* Section 3 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>3.</span> Modification de Date ou d&apos;Horaire
             </h2>
             <p className="text-solly-charcoal/80">
@@ -166,7 +165,7 @@ export default function PolitiqueRemboursementPage() {
 
           {/* Section 4 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>4.</span> Annulation par Solly (Cas fortuit & Force Majeure)
             </h2>
             <p className="text-solly-charcoal/80">
@@ -180,18 +179,18 @@ export default function PolitiqueRemboursementPage() {
 
           {/* Section 5 */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>5.</span> Comment formuler une demande d&apos;annulation ou de report ?
             </h2>
             <p className="text-solly-charcoal/80">
               Pour être prise en compte et horodatée officiellement, toute demande doit être formulée par écrit via l&apos;un de nos deux canaux officiels :
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <div className="flex-1 p-3.5 rounded-2xl bg-white border border-solly-border text-xs sm:text-sm flex items-center gap-2.5">
+              <div className="flex-1 p-3.5 rounded-[22px] bg-white border border-solly-border text-xs sm:text-sm flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-solly-pink shrink-0" />
                 <span>Par e-mail : <strong>hello@monsolly.com</strong></span>
               </div>
-              <div className="flex-1 p-3.5 rounded-2xl bg-white border border-solly-border text-xs sm:text-sm flex items-center gap-2.5">
+              <div className="flex-1 p-3.5 rounded-[22px] bg-white border border-solly-border text-xs sm:text-sm flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#25D366] shrink-0" />
                 <span>Par WhatsApp officiel : <strong>+221 77 690 04 58</strong></span>
               </div>
@@ -200,7 +199,7 @@ export default function PolitiqueRemboursementPage() {
         </div>
 
         {/* Bloc Contact & Assistance */}
-        <div className="mt-8 bg-white rounded-2xl sm:rounded-3xl border border-solly-border p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-solly-soft">
+        <div className="mt-8 bg-white rounded-[22px] sm:rounded-[26px] border border-solly-border p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-solly-soft">
           <div>
             <h3 className="text-base sm:text-lg font-display font-bold text-solly-charcoal">
               Besoin de modifier une réservation en cours ?
