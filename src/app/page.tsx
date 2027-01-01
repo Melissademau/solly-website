@@ -140,8 +140,8 @@ export default function HomePage() {
             </div>
             <p className="max-w-sm text-sm leading-7 text-[#666]">Des chariots gourmands, une équipe au service de vos invités et des prestations adaptées à chaque célébration.</p>
           </div>
-          <div className="grid gap-7 md:grid-cols-3">
-            {offers.map((offer) => (
+          <div className="grid gap-7 md:grid-cols-2">
+            {offers.slice(0, 2).map((offer) => (
               <Link href={`/experiences#${offer.anchor}`} key={offer.title} className="group">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#F6F3F0]">
                   <Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
