@@ -220,6 +220,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="references" className="scroll-mt-36 border-y border-[#F1E9EB] bg-white py-14 sm:py-18">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-10">
+          <div className="mb-9 text-center">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Nos beaux rendez-vous</p>
+            <h2 className="text-[clamp(2rem,3.8vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
+              Ils nous ont fait <span className="text-solly-pink">confiance.</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-3 items-center gap-3 sm:gap-6">
+            <div className="flex min-h-[112px] items-center justify-center rounded-[20px] border border-[#F0E9EB] bg-[#FCFAFA] px-2 py-6 sm:min-h-[152px] sm:px-6">
+              <span className="text-center font-display text-[clamp(13px,2.2vw,25px)] font-bold tracking-[-0.035em] text-[#3A3437]">Vougaland</span>
+            </div>
+            <div className="flex min-h-[112px] items-center justify-center rounded-[20px] border border-[#F0E9EB] bg-[#FCFAFA] px-2 py-4 sm:min-h-[152px] sm:px-6">
+              <img src="https://images.squarespace-cdn.com/content/v1/5ffecab24238c72aaf3d2c35/51579208-1729-490d-86e3-ce052e587954/DWG%2B-%2Blogo1.png" alt="Logo officiel du Dakar Women's Group (DWG)" loading="lazy" className="h-[66px] w-auto max-w-full object-contain sm:h-[96px]" />
+            </div>
+            <div className="flex min-h-[112px] items-center justify-center rounded-[20px] border border-[#F0E9EB] bg-[#FCFAFA] px-2 py-6 sm:min-h-[152px] sm:px-6">
+              <span className="text-center font-display text-[clamp(13px,2.2vw,25px)] font-bold tracking-[-0.035em] text-[#3A3437]">ONE’XPO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="reservation" className="scroll-mt-36 bg-white py-16 sm:py-22">
         <div className="mx-auto max-w-[930px] px-5 sm:px-10">
           <div className="mb-9 text-center">
