@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, Clock, Shield, Building, Server, Lock, Mail, Phone } from 'lucide-react';
-import { Sparkle } from '@/components/ui/Doodles';
 
 export const metadata: Metadata = {
   title: 'Mentions Légales & Confidentialité | Solly Dakar',
@@ -30,8 +29,8 @@ export default function MentionsLegalesPage() {
 
         {/* En-tête */}
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-solly-border p-6 sm:p-10 shadow-solly-card mb-8 relative overflow-hidden">
-          <div className="flex items-center gap-2 text-xs font-display font-black uppercase tracking-widest text-solly-pink mb-3">
-            <Sparkle size={14} color="#DE1B52" />
+          <div className="flex items-center gap-2 text-xs font-display font-semibold uppercase tracking-widest text-solly-pink mb-3">
+            
             <span>TRANSPARENCE JURIDIQUE</span>
           </div>
 
@@ -57,11 +56,11 @@ export default function MentionsLegalesPage() {
         <div className="bg-white rounded-[28px] sm:rounded-[36px] border border-solly-border p-6 sm:p-10 shadow-solly-card space-y-8 sm:space-y-10 text-solly-charcoal text-sm sm:text-base leading-relaxed">
           {/* 1. Éditeur */}
           <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <Building className="w-5 h-5 text-solly-pink" />
               <span>1. Éditeur du Site</span>
             </h2>
-            <div className="p-4 rounded-2xl bg-solly-cream/50 border border-solly-border/70 space-y-2 text-xs sm:text-sm text-solly-charcoal/85">
+            <div className="p-4 rounded-[22px] bg-solly-cream/50 border border-solly-border/70 space-y-2 text-xs sm:text-sm text-solly-charcoal/85">
               <p><strong>Nom commercial :</strong> SOLLY (Solly Événements Gourmands)</p>
               <p><strong>Activité :</strong> Animation événementielle gourmande nomade, cake bar, service traiteur nomade à Dakar.</p>
               <p><strong>Fondatrice & Directrice de publication :</strong> Melissa De Mauser</p>
@@ -83,11 +82,11 @@ export default function MentionsLegalesPage() {
 
           {/* 2. Hébergement */}
           <section className="space-y-3 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <Server className="w-5 h-5 text-solly-pink" />
               <span>2. Hébergement du Site</span>
             </h2>
-            <div className="p-4 rounded-2xl bg-solly-cream/50 border border-solly-border/70 space-y-1.5 text-xs sm:text-sm text-solly-charcoal/85">
+            <div className="p-4 rounded-[22px] bg-solly-cream/50 border border-solly-border/70 space-y-1.5 text-xs sm:text-sm text-solly-charcoal/85">
               <p>Le site <strong>www.monsolly.com</strong> est hébergé par :</p>
               <p><strong>Vercel Inc.</strong></p>
               <p>440 N Barranca Ave #4133, Covina, CA 91723, États-Unis</p>
@@ -102,7 +101,7 @@ export default function MentionsLegalesPage() {
 
           {/* 3. Propriété intellectuelle */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <Shield className="w-5 h-5 text-solly-pink" />
               <span>3. Propriété Intellectuelle</span>
             </h2>
@@ -119,7 +118,7 @@ export default function MentionsLegalesPage() {
 
           {/* 4. Données personnelles */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <Lock className="w-5 h-5 text-solly-pink" />
               <span>4. Protection des Données Personnelles (CDP Sénégal & RGPD)</span>
             </h2>
@@ -147,7 +146,7 @@ export default function MentionsLegalesPage() {
 
           {/* 5. Cookies */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>5.</span> Cookies & Traceurs
             </h2>
             <p className="text-solly-charcoal/80">
@@ -160,7 +159,7 @@ export default function MentionsLegalesPage() {
 
           {/* 6. Liens Hypertextes */}
           <section className="space-y-2 pt-6 border-t border-solly-border/40">
-            <h2 className="text-xl sm:text-2xl font-display font-black text-solly-pink flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-solly-pink flex items-center gap-2">
               <span>6.</span> Liens Hypertextes
             </h2>
             <p className="text-solly-charcoal/80">
@@ -170,7 +169,7 @@ export default function MentionsLegalesPage() {
         </div>
 
         {/* Bloc Contact & Assistance */}
-        <div className="mt-8 bg-white rounded-2xl sm:rounded-3xl border border-solly-border p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-solly-soft">
+        <div className="mt-8 bg-white rounded-[22px] sm:rounded-[26px] border border-solly-border p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-solly-soft">
           <div>
             <h3 className="text-base sm:text-lg font-display font-bold text-solly-charcoal">
               Une question juridique ou administrative ?
