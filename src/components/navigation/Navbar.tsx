@@ -7,7 +7,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { SollyLogo } from '@/components/ui/Doodles';
 
 const links = [
-  { href: '/#offres', label: 'Nos offres' },
+  { href: '/experiences', label: 'Nos offres' },
   { href: '/#evenements', label: 'Événements', featured: true },
   { href: '/#notre-histoire', label: 'Notre histoire' },
   { href: '/#galerie', label: 'Galerie' },
