@@ -8,7 +8,7 @@ function MarqueeContent() {
       {messages.map((message) => (
         <span key={message} className="flex shrink-0 items-center gap-8">
           <span>{message}</span>
-          <span className="text-white/75">✦</span>
+          <span className="text-white/50" aria-hidden="true">·</span>
         </span>
       ))}
     </span>
