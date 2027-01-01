@@ -32,6 +32,33 @@ const offers = [
   },
 ];
 
+const eventTypes = [
+  {
+    number: '01',
+    title: 'Mariages',
+    description: 'Une touche gourmande pour votre plus beau jour.',
+    tone: 'bg-[#F8E8EC]',
+  },
+  {
+    number: '02',
+    title: 'Anniversaires',
+    description: 'Des douceurs à partager, des souvenirs à créer.',
+    tone: 'bg-[#FBF0DE]',
+  },
+  {
+    number: '03',
+    title: 'Entreprises',
+    description: 'Des expériences gourmandes qui marquent les esprits.',
+    tone: 'bg-[#EFE6E6]',
+  },
+  {
+    number: '04',
+    title: 'Événements privés',
+    description: 'Baby showers, brunchs et moments entre proches.',
+    tone: 'bg-[#F7E8DE]',
+  },
+];
+
 const gallerySlots = ['Nos instants gourmands', 'Des détails qui comptent', 'De beaux souvenirs', 'Un moment à partager', 'Votre événement, notre touche'];
 
 export default function HomePage() {
@@ -61,7 +88,7 @@ export default function HomePage() {
             <p className="mt-7 max-w-[530px] text-[15px] leading-7 text-white/95 sm:text-[17px] sm:leading-8">
               Mini pancakes, croffles et douceurs préparés en live par notre équipe pour vos anniversaires, mariages et célébrations à Dakar.
             </p>
-            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink sm:text-base">
+            <Link href="/reservation" className="mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-[#F3A3C9] px-8 text-sm font-bold text-[#1E151B] shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-colors hover:bg-solly-pink hover:text-white sm:text-base">
               Réserver <ArrowRight size={19}/>
             </Link>
             <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-white sm:mt-14 sm:text-sm">
@@ -73,23 +100,51 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="offres" className="scroll-mt-32 border-t border-[#eee] py-20 sm:py-28">
+      <section id="evenements" className="scroll-mt-36 bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-12">
+          <div className="mb-12 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-solly-pink">Pour chaque célébration</p>
+              <h2 className="max-w-[740px] text-[clamp(2.5rem,5vw,4.2rem)] font-semibold leading-[1.08] tracking-[-0.045em]">
+                Quel événement <span className="text-solly-pink">préparez-vous&nbsp;?</span>
+              </h2>
+            </div>
+            <p className="max-w-[330px] text-[15px] leading-7 text-[#666]">À chaque occasion, sa petite touche de gourmandise. Solly s'invite à vos moments précieux.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {eventTypes.map((event) => (
+              <Link key={event.number} href="/evenements" className="group relative isolate flex aspect-[3/4] min-h-[310px] flex-col justify-end overflow-hidden rounded-[26px] bg-[#F7F1EE] p-6 text-[#242424] transition-transform duration-300 hover:-translate-y-1">
+                <div className={`absolute inset-0 ${event.tone}`} aria-hidden="true" />
+                <div className="absolute -right-14 -top-8 h-[75%] w-[100%] rounded-full border-[28px] border-white/45 transition-transform duration-500 group-hover:scale-105" aria-hidden="true" />
+                <div className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-xs font-bold">{event.number}</div>
+                <span className="relative mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/75 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.13em] text-[#5E5253]">Votre événement, notre touche</span>
+                <h3 className="relative text-[25px] font-semibold leading-tight tracking-[-0.04em]">{event.title}</h3>
+                <p className="relative mt-3 max-w-[215px] text-[13px] leading-[1.6] text-[#514A4A]">{event.description}</p>
+                <span className="relative mt-6 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E1B1C] text-white transition-colors group-hover:bg-solly-pink" aria-label="Découvrir les événements"><ArrowUpRight size={18}/></span>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-[#8C8585]">Des visuels d'événements pourront être ajoutés à ces cartes par la suite.</p>
+        </div>
+      </section>
+
+      <section id="offres" className="scroll-mt-36 bg-[#FAF8F7] py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16">
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">Nos gourmandises</p>
-              <h2 className="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">À chaque fête,<br />sa douceur.</h2>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">Nos expériences gourmandes</p>
+              <h2 className="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">À chaque envie,<br /><span className="text-solly-pink">sa petite douceur.</span></h2>
             </div>
             <p className="max-w-sm text-sm leading-7 text-[#666]">Des expériences à savourer sur place, avec une présentation qui s’accorde à vos moments précieux.</p>
           </div>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-7 md:grid-cols-3">
             {offers.map((offer) => (
               <Link href={`/experiences#${offer.anchor}`} key={offer.title} className="group">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#F6F3F0]">
                   <Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-2 text-xs font-semibold">{offer.number}</span>
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-3">
+                <div className="mt-5 flex items-start justify-between gap-3 px-3 pb-3">
                   <div>
                     <h3 className="text-2xl font-semibold tracking-[-0.03em]">{offer.title}</h3>
                     <p className="mt-2 max-w-sm text-sm leading-6 text-[#666]">{offer.description}</p>
@@ -100,17 +155,17 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Link href="/experiences" className="inline-flex items-center gap-2 border-b border-black pb-2 text-sm font-semibold">Toutes nos offres <ArrowUpRight size={16}/></Link>
+            <Link href="/experiences" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#242424] px-6 text-sm font-semibold transition-colors hover:bg-[#242424] hover:text-white">Toutes nos offres <ArrowUpRight size={16}/></Link>
           </div>
         </div>
       </section>
 
-      <section id="galerie" className="scroll-mt-32 bg-[#F8F8F6] py-20 sm:py-28">
+      <section id="galerie" className="scroll-mt-36 bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-10 lg:px-16">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-solly-pink">La galerie Solly</p>
-              <h2 className="text-4xl tracking-[-0.045em] sm:text-6xl">Les beaux instants.</h2>
+              <h2 className="text-4xl tracking-[-0.045em] sm:text-6xl">Des instants <span className="text-solly-pink">à croquer.</span></h2>
             </div>
             <a href="https://www.instagram.com/solly.sn/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Suivez-nous sur Instagram <ArrowUpRight size={16}/></a>
           </div>
@@ -129,7 +184,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="notre-histoire" className="scroll-mt-32 py-24 sm:py-32">
+      <section id="notre-histoire" className="scroll-mt-36 bg-[#FAF8F7] py-24 sm:py-32">
         <div className="mx-auto grid max-w-[1250px] gap-12 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-20">
           <div className="flex min-h-[420px] items-center justify-center rounded-[28px] bg-[#F9F4F2] px-8 py-12">
             <div className="max-w-sm text-center">
@@ -143,7 +198,7 @@ export default function HomePage() {
             <h2 className="text-4xl leading-[1.12] tracking-[-0.045em] sm:text-6xl">Les petites attentions font les grands souvenirs.</h2>
             <p className="mt-8 text-base leading-8 text-[#555]">Chez Solly, nous croyons que les plus beaux moments se cachent aussi dans les détails. Une jolie présentation, une douceur partagée, un sourire autour du chariot…</p>
             <p className="mt-4 text-base leading-8 text-[#555]">C’est avec cette envie de rendre les célébrations encore plus chaleureuses que Solly prend vie à Dakar. Nous imaginons des expériences gourmandes simples, soignées et pleines de joie.</p>
-            <p className="mt-10 font-handwriting text-4xl text-solly-pink">Avec amour, Mélissa ♡</p>
+            <p className="mt-10 font-handwriting text-4xl text-solly-pink">Avec Amour, Mélissa ♡</p>
             <Link href="/notre-histoire" className="mt-8 inline-flex items-center gap-2 border-b border-[#222] pb-1 text-sm font-semibold">Découvrir notre histoire <ArrowUpRight size={16}/></Link>
           </div>
         </div>
@@ -153,7 +208,7 @@ export default function HomePage() {
         <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">Votre prochain événement</p>
         <h2 className="mx-auto max-w-3xl text-4xl leading-[1.1] tracking-[-0.045em] sm:text-6xl">On apporte la gourmandise. Vous créez les souvenirs.</h2>
         <p className="mx-auto mt-6 max-w-lg text-sm leading-7 text-white/70">Anniversaire, réception ou événement d’entreprise : racontez-nous votre idée et imaginons la suite ensemble.</p>
-        <button type="button" onClick={() => openBooking()} className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-8 text-sm font-semibold text-black transition-colors hover:bg-solly-yellow">Demander une réservation <ArrowUpRight size={17}/></button>
+        <button type="button" onClick={() => openBooking()} className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-8 text-sm font-semibold text-black transition-colors hover:bg-[#F3A3C9]">Demander une réservation <ArrowUpRight size={17}/></button>
       </section>
     </div>
   );
