@@ -46,9 +46,9 @@ const services: {
     image: '/images/solly-assets/03-boissons/boissons-trio.webp', alt: 'Boissons fraîches Solly',
   },
   {
-    id: 'mini-pizza', number: '06', title: 'Chariot à mini pizza',
-    description: 'Des mini pizzas gourmandes pour une pause salée et conviviale.',
-    details: ['Animation salée', 'Service par notre équipe'],
+    id: 'pop-corn', number: '06', title: 'Chariot à pop-corn',
+    description: 'Du pop-corn croustillant préparé pour une pause gourmande et conviviale.',
+    details: ['Animation pop-corn', 'Service par notre équipe'],
     image: null, alt: '',
   },
   {
