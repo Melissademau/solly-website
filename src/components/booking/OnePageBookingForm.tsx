@@ -10,7 +10,7 @@ const carts: { id: ExperienceId; label: string }[] = [
   { id: 'cake-bar', label: 'Gâteaux' },
   { id: 'barbe-a-papa', label: 'Barbe à papa' },
   { id: 'boissons', label: 'Boissons' },
-  { id: 'mini-pizza', label: 'Mini pizzas' },
+  { id: 'pop-corn', label: 'Pop-corn' },
   { id: 'salades', label: 'Salades' },
   { id: 'glaces', label: 'Glaces' },
 ];
