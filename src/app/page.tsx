@@ -130,7 +130,7 @@ export default function HomePage() {
                 Quel événement <span className="text-solly-pink">préparez-vous&nbsp;?</span>
               </h2>
             </div>
-            <p className="max-w-[315px] text-sm leading-7 text-[#666]">À chaque occasion, sa petite touche de gourmandise. Solly s’invite à vos moments précieux.</p>
+            <p className="max-w-[315px] text-sm leading-7 text-[#4D4749]">À chaque occasion, sa petite touche de gourmandise. Solly s’invite à vos moments précieux.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {eventTypes.map(event => (
@@ -152,7 +152,7 @@ export default function HomePage() {
           <div className="mb-10 max-w-[690px]">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Nos offres</p>
             <h2 className="text-[clamp(2.3rem,4.2vw,3.8rem)] font-semibold leading-[1.08] tracking-[-0.045em]">Notre carte <span className="text-solly-pink">événementielle.</span></h2>
-            <p className="mt-4 max-w-[630px] text-sm leading-7 text-[#665F62] sm:text-[15px]">Choisissez une ou plusieurs expériences gourmandes. Notre équipe adapte la prestation au nombre d’invités, à la durée du service et à votre événement.</p>
+            <p className="mt-4 max-w-[630px] text-sm leading-7 text-[#4B4547] sm:text-[15px]">Choisissez une ou plusieurs expériences gourmandes. Notre équipe adapte la prestation au nombre d’invités, à la durée du service et à votre événement.</p>
           </div>
           <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {services.map(service => (
@@ -162,15 +162,15 @@ export default function HomePage() {
                     <Image src={service.image} alt={service.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#F9F4F2] text-center">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9F838B]">Solly</span>
-                      <span className="text-xs text-[#9E9194]">Photo à venir</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#63575B]">Solly</span>
+                      <span className="text-xs text-[#494245]">Photo à venir</span>
                     </div>
                   )}
                   <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold">{service.number}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="text-[19px] font-semibold leading-[1.2] tracking-[-0.035em]">{service.title}</h3>
-                  <p className="mt-2 min-h-[75px] text-[12px] leading-[1.6] text-[#615B5D]">{service.description}</p>
+                  <p className="mt-2 min-h-[75px] text-[12px] leading-[1.6] text-[#423D3F]">{service.description}</p>
                   <div className="mt-4 space-y-2 border-t border-[#EEE8E8] pt-4">
                     {service.details.map(detail => (
                       <div key={detail} className="flex items-start gap-2 text-[12px] leading-5 text-[#4C4749]">
@@ -179,7 +179,7 @@ export default function HomePage() {
                     ))}
                   </div>
                   <div className="mt-auto">
-                    <div className="mt-4 flex items-center gap-4 rounded-[13px] bg-[#FAF7F7] px-3 py-3 text-[11px] text-[#625A5D]">
+                    <div className="mt-4 flex items-center gap-4 rounded-[13px] bg-[#FAF7F7] px-3 py-3 text-[11px] text-[#494245]">
                       <span className="inline-flex items-center gap-1.5"><Users size={14} className="text-solly-pink"/> Invités sur devis</span>
                       <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-solly-pink"/> Durée à définir</span>
                     </div>
@@ -189,7 +189,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <p className="mt-5 text-xs leading-6 text-[#837A7D]">Les frais de déplacement sont payants et varient selon le lieu. Les tarifs et la durée de service sont adaptés à votre demande. Les visuels manquants seront remplacés par nos photos.</p>
+          <p className="mt-5 text-xs leading-6 text-[#5A5054]">Les frais de déplacement sont payants et varient selon le lieu. Les tarifs et la durée de service sont adaptés à votre demande. Les visuels manquants seront remplacés par nos photos.</p>
         </div>
       </section>
 
@@ -219,8 +219,8 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1200px] gap-10 px-5 sm:px-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-12">
           <div className="order-1">
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-solly-pink">Derrière Solly</p>
-            <h2 className="max-w-[620px] text-[clamp(2.4rem,4.2vw,4rem)] font-bold leading-[1.08] tracking-[-0.045em] text-solly-pink">
-              Deux sœurs.<br />Une idée gourmande.
+            <h2 className="max-w-[620px] text-[clamp(2rem,3.2vw,3rem)] font-bold leading-[1.12] tracking-[-0.035em] text-[#242124]">
+              <span className="text-solly-pink">Deux sœurs.</span><br />Une idée gourmande.
             </h2>
             <p className="mt-7 text-[15px] leading-8 text-[#4C4240]">
               Nous, c’est Mélissa et Isla. Pendant plus d’un an, nous avons imaginé Solly entre nos journées bien remplies, nos idées et nos essais. Nous voulions créer quelque chose de beau, de bon et de joyeux. Un petit moment qui rassemble et qui reste.
@@ -273,7 +273,7 @@ export default function HomePage() {
           <div className="mb-9 text-center">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-solly-pink">Réservations 2027</p>
             <h2 className="text-[clamp(2.3rem,4.5vw,3.8rem)] font-semibold leading-[1.08] tracking-[-0.045em]">Parlons de <span className="text-solly-pink">votre événement.</span></h2>
-            <p className="mx-auto mt-4 max-w-[660px] text-sm leading-7 text-[#665F62] sm:text-[15px]">Date, lieu, nombre d’invités et expériences souhaitées : partagez les détails avec notre équipe pour recevoir une proposition adaptée.</p>
+            <p className="mx-auto mt-4 max-w-[660px] text-sm leading-7 text-[#4B4547] sm:text-[15px]">Date, lieu, nombre d’invités et expériences souhaitées : partagez les détails avec notre équipe pour recevoir une proposition adaptée.</p>
           </div>
           <div className="overflow-hidden rounded-[24px] border border-[#EEE8E8] bg-white p-0">
             <OnePageBookingForm/>
