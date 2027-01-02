@@ -19,13 +19,13 @@ const services: {
     id: 'mini-pancakes', number: '01', title: 'Chariot à mini pancakes',
     description: 'Des mini pancakes moelleux, préparés en live et servis avec des sauces et toppings gourmands.',
     details: ['Préparation en live', 'Sauces et toppings au choix'],
-    image: '/images/solly-gallery/services/mini-pancakes.webp', alt: 'Mini pancakes Solly',
+    image: '/images/solly-gallery/services/mini-pancakes-live.webp', alt: 'Mini pancakes préparés en direct par notre équipe Solly',
   },
   {
     id: 'croffles', number: '02', title: 'Chariot à gaufres croustillantes',
     description: 'Le croissant revisité : gaufré, doré et caramélisé, accompagné de garnitures gourmandes.',
     details: ['Service par notre équipe', 'Garnitures selon la formule'],
-    image: '/images/solly-gallery/services/croffles.webp', alt: 'Croffles Solly',
+    image: '/images/solly-gallery/services/croffles-actual.webp', alt: 'Croffles Solly servis dans une barquette',
   },
   {
     id: 'cake-bar', number: '03', title: 'Chariot à gâteaux',
@@ -37,7 +37,7 @@ const services: {
     id: 'barbe-a-papa', number: '04', title: 'Chariot à barbe à papa',
     description: 'Une douceur incontournable confectionnée devant vos invités pour une touche festive.',
     details: ['Préparation sur place', 'Animation sucrée'],
-    image: null, alt: '',
+    image: '/images/solly-gallery/services/barbe-a-papa.webp', alt: 'Barbe à papa bleue avec le logo Solly sur fond jaune',
   },
   {
     id: 'boissons', number: '05', title: 'Bar à boissons',
@@ -77,7 +77,7 @@ const gallerySlots = [
   { label: 'Des détails qui comptent', image: '/images/solly-gallery/gallery/details.webp' },
   { label: 'De beaux souvenirs', image: '/images/solly-gallery/gallery/souvenirs.webp' },
   { label: 'Un moment à partager', image: '/images/solly-gallery/gallery/partager.webp' },
-  { label: 'Votre événement, notre touche', image: '/images/solly-gallery/gallery/touche.webp' },
+  { label: 'Votre événement, notre touche', image: '/images/solly-gallery/gallery/chariot-solly.webp' },
 ];
 
 export default function HomePage() {
@@ -99,8 +99,8 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-[#242124]">
       <section id="accueil" className="relative isolate mx-3 mt-4 flex min-h-[580px] scroll-mt-36 items-center overflow-hidden rounded-[26px] bg-[#241a1c] py-16 text-white sm:mx-5 sm:mt-5 sm:min-h-[650px] sm:rounded-[32px] lg:mx-8 lg:min-h-[690px] lg:rounded-[36px]">
-        {/* Photo provisoire : à remplacer lorsque la photo finale du chariot sera choisie. */}
-        <Image src="/images/solly-assets/01-accueil/hero-cart.webp" alt="Chariot gourmand Solly lors d'un événement" fill priority sizes="100vw" className="object-cover object-center" />
+        {/* Photo réelle du chariot Solly : visuel de couverture. */}
+        <Image src="/images/solly-gallery/hero/chariot-solly.webp" alt="Chariot gourmand Solly personnalisé pour un événement à Dakar" fill priority sizes="100vw" className="object-cover object-[center_66%]" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/20 lg:from-black/80 lg:via-black/45 lg:to-transparent" aria-hidden="true" />
         <div className="relative z-10 mx-auto w-full max-w-[1330px] px-6 sm:px-10 lg:px-11">
           <div className="max-w-[660px] lg:ml-[7%]">
