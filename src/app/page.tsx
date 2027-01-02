@@ -19,13 +19,13 @@ const services: {
     id: 'mini-pancakes', number: '01', title: 'Chariot à mini pancakes',
     description: 'Des mini pancakes moelleux, préparés en live et servis avec des sauces et toppings gourmands.',
     details: ['Préparation en live', 'Sauces et toppings au choix'],
-    image: '/images/mini-pancakes/pancakes-preview.webp', alt: 'Mini pancakes Solly',
+    image: '/images/solly-gallery/services/mini-pancakes.webp', alt: 'Mini pancakes Solly',
   },
   {
     id: 'croffles', number: '02', title: 'Chariot à gaufres croustillantes',
     description: 'Le croissant revisité : gaufré, doré et caramélisé, accompagné de garnitures gourmandes.',
     details: ['Service par notre équipe', 'Garnitures selon la formule'],
-    image: '/images/croffles/croffle-preview.webp', alt: 'Croffles Solly',
+    image: '/images/solly-gallery/services/croffles.webp', alt: 'Croffles Solly',
   },
   {
     id: 'cake-bar', number: '03', title: 'Chariot à gâteaux',
@@ -43,36 +43,42 @@ const services: {
     id: 'boissons', number: '05', title: 'Bar à boissons',
     description: 'Une sélection de jus et boissons fraîches pour accompagner votre réception.',
     details: ['Service des boissons', 'Sélection sur devis'],
-    image: '/images/solly-assets/03-boissons/boissons-trio.webp', alt: 'Boissons fraîches Solly',
+    image: '/images/solly-gallery/services/boissons.webp', alt: 'Boissons fraîches Solly',
   },
   {
     id: 'pop-corn', number: '06', title: 'Chariot à pop-corn',
     description: 'Du pop-corn croustillant préparé pour une pause gourmande et conviviale.',
     details: ['Animation pop-corn', 'Service par notre équipe'],
-    image: null, alt: '',
+    image: '/images/solly-gallery/services/pop-corn.webp', alt: 'Photo Solly de pop-corn',
   },
   {
     id: 'salades', number: '07', title: 'Bar à salades',
     description: 'Une sélection fraîche et colorée, composée selon les envies de vos invités.',
     details: ['Bar salé', 'Composition sur mesure'],
-    image: null, alt: '',
+    image: '/images/solly-gallery/services/salades.webp', alt: 'Photo Solly de salades',
   },
   {
     id: 'glaces', number: '08', title: 'Bar à glaces',
     description: 'Une parenthèse glacée avec des saveurs gourmandes et leurs accompagnements.',
     details: ['Bar à glaces', 'Service selon la formule'],
-    image: null, alt: '',
+    image: '/images/solly-gallery/services/glaces.webp', alt: 'Photo Solly de glaces',
   },
 ];
 
 const eventTypes = [
-  { number: '01', title: 'Mariages', eventType: 'Mariage', description: 'Une touche gourmande pour votre plus beau jour.', tone: 'bg-[#F8E8EC]' },
-  { number: '02', title: 'Anniversaires', eventType: 'Anniversaire', description: 'Des douceurs à partager, des souvenirs à créer.', tone: 'bg-[#FBF0DE]' },
-  { number: '03', title: 'Entreprises', eventType: 'Événement d’entreprise', description: 'Des expériences gourmandes qui marquent les esprits.', tone: 'bg-[#EFE6E6]' },
-  { number: '04', title: 'Événements privés', eventType: 'Autre événement', description: 'Baby showers, brunchs et moments entre proches.', tone: 'bg-[#F7E8DE]' },
+  { number: '01', title: 'Mariages', eventType: 'Mariage', description: 'Une touche gourmande pour votre plus beau jour.', image: '/images/solly-gallery/events/mariages.webp', tone: 'bg-[#F8E8EC]' }, 
+  { number: '02', title: 'Anniversaires', eventType: 'Anniversaire', description: 'Des douceurs à partager, des souvenirs à créer.', image: '/images/solly-gallery/events/anniversaires.webp', tone: 'bg-[#FBF0DE]' }, 
+  { number: '03', title: 'Entreprises', eventType: 'Événement d’entreprise', description: 'Des expériences gourmandes qui marquent les esprits.', image: '/images/solly-gallery/events/entreprises.webp', tone: 'bg-[#EFE6E6]' }, 
+  { number: '04', title: 'Événements privés', eventType: 'Autre événement', description: 'Baby showers, brunchs et moments entre proches.', image: '/images/solly-gallery/events/prives.webp', tone: 'bg-[#F7E8DE]' }, 
 ];
 
-const gallerySlots = ['Nos instants gourmands', 'Des détails qui comptent', 'De beaux souvenirs', 'Un moment à partager', 'Votre événement, notre touche'];
+const gallerySlots = [
+  { label: 'Nos instants gourmands', image: '/images/solly-gallery/gallery/instants.webp' },
+  { label: 'Des détails qui comptent', image: '/images/solly-gallery/gallery/details.webp' },
+  { label: 'De beaux souvenirs', image: '/images/solly-gallery/gallery/souvenirs.webp' },
+  { label: 'Un moment à partager', image: '/images/solly-gallery/gallery/partager.webp' },
+  { label: 'Votre événement, notre touche', image: '/images/solly-gallery/gallery/touche.webp' },
+];
 
 export default function HomePage() {
   const { setFormData } = useBooking();
@@ -129,10 +135,12 @@ export default function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {eventTypes.map(event => (
               <a key={event.number} href="#reservation" onClick={() => preselectEvent(event.eventType)} className={`group relative isolate flex aspect-[3/4] min-h-[310px] flex-col justify-end overflow-hidden rounded-[26px] p-6 transition-transform duration-300 hover:-translate-y-1 ${event.tone}`}>
-                <div className="absolute -right-14 -top-8 h-[75%] w-[100%] rounded-full border-[28px] border-white/45 transition-transform duration-500 group-hover:scale-105" aria-hidden="true"/><span className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-xs font-bold">{event.number}</span>
-                <h3 className="relative mt-5 text-[25px] font-semibold leading-tight tracking-[-0.03em]">{event.title}</h3>
-                <p className="relative mt-3 text-[13px] leading-[1.6] text-[#514A4A]">{event.description}</p>
-                <span className="relative mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-solly-pink">Préparer mon événement <ArrowUpRight size={15}/></span>
+                <Image src={event.image} alt={`Célébration ${event.title.toLowerCase()}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5" aria-hidden="true"/>
+                <span className="absolute left-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/90 text-xs font-bold text-[#242124]">{event.number}</span>
+                <h3 className="relative mt-5 text-[25px] font-semibold leading-tight tracking-[-0.03em] text-white">{event.title}</h3>
+                <p className="relative mt-3 text-[13px] leading-[1.6] text-white/90">{event.description}</p>
+                <span className="relative mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#F3A3C9]">Préparer mon événement <ArrowUpRight size={15}/></span>
               </a>
             ))}
           </div>
@@ -195,10 +203,12 @@ export default function HomePage() {
             <a href="https://www.instagram.com/mon_solly/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold">Voir Instagram <ArrowUpRight size={16}/></a>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {gallerySlots.map((label, index) => (
-              <div key={label} className={`relative flex items-center justify-center overflow-hidden rounded-[20px] border border-[#E8E6E2] bg-[#FBF9F8] ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
-                <span className="max-w-[170px] px-4 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-[#A59A9E]">{label}</span>
-                <span className="absolute bottom-3 right-3 text-[9px] uppercase tracking-[0.1em] text-[#AAA]">Photo à venir</span>
+            {gallerySlots.map((slot, index) => (
+              <div key={slot.label} className={`group relative overflow-hidden rounded-[20px] bg-[#FBF9F8] ${index === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'}`}>
+                <Image src={slot.image} alt={slot.label} fill sizes={index === 0 ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'} className="object-cover transition-transform duration-500 group-hover:scale-[1.035]" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-4 pb-4 pt-12">
+                  <span className="text-[11px] font-semibold text-white sm:text-xs">{slot.label}</span>
+                </div>
               </div>
             ))}
           </div>
@@ -208,7 +218,7 @@ export default function HomePage() {
       <section id="notre-histoire" className="scroll-mt-36 bg-[#FAF8F7] py-16 sm:py-22">
         <div className="mx-auto grid max-w-[1200px] gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-12">
           <div className="relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[#F9F4F2]">
-            <Image src="/images/solly-assets/05-experience/femmes-chariot.png" alt="L’équipe et le chariot gourmand Solly" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            <Image src="/images/solly-gallery/story/histoire.webp" alt="Notre histoire, membre de l’équipe Solly au chariot" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <div>
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-solly-pink">Notre histoire</p>
