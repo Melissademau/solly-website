@@ -13,7 +13,7 @@
   --color-solly-pink-soft: #FDF1F4;
   --color-solly-pink-blush: #FCECEF;
   --color-solly-charcoal: #2E1C14;
-  --color-solly-muted: #7A665D;
+  --color-solly-muted: #574C48;
   --color-solly-border: #EFE6DA;
   --color-solly-parasol: #F3ECE2;
   --color-solly-white: #FFFFFF;
@@ -50,6 +50,9 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Headings use the bold rounded display font */
