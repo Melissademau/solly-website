@@ -18,7 +18,7 @@ export type EventType =
   | "Autre événement"
   | (string & {});
 
-export type ExperienceId = 'mini-pancakes' | 'croffles' | 'cake-bar' | 'barbe-a-papa' | 'boissons' | 'mini-croissants' | 'mini-pizza' | 'salades' | 'glaces' | 'charcuterie';
+export type ExperienceId = 'mini-pancakes' | 'croffles' | 'cake-bar' | 'barbe-a-papa' | 'boissons' | 'mini-croissants' | 'pop-corn' | 'salades' | 'glaces' | 'charcuterie';
 
 export function getExperienceLabel(id: ExperienceId | string): string {
   switch (id) {
@@ -34,8 +34,8 @@ export function getExperienceLabel(id: ExperienceId | string): string {
       return 'Bar à boissons';
     case 'mini-croissants':
       return 'Mini croissants';
-    case 'mini-pizza':
-      return 'Chariot à mini pizza';
+    case 'pop-corn':
+      return 'Chariot à pop-corn';
     case 'salades':
       return 'Bar à salades';
     case 'glaces':
