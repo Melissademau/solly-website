@@ -215,17 +215,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="notre-histoire" className="scroll-mt-36 bg-[#FAF8F7] py-16 sm:py-22">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-12">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[24px] bg-[#F9F4F2]">
-            <Image src="/images/solly-gallery/story/histoire.webp" alt="Notre histoire, membre de l’équipe Solly au chariot" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+      <section id="notre-histoire" className="scroll-mt-36 bg-[#FBF8F5] py-16 sm:py-22">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 sm:px-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-12">
+          <div className="order-1">
+            <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-solly-pink">Derrière Solly</p>
+            <h2 className="max-w-[620px] text-[clamp(2.4rem,4.2vw,4rem)] font-bold leading-[1.08] tracking-[-0.045em] text-solly-pink">
+              Deux sœurs.<br />Une idée gourmande.
+            </h2>
+            <p className="mt-7 text-[15px] leading-8 text-[#4C4240]">
+              Nous, c’est Mélissa et Isla. Pendant plus d’un an, nous avons imaginé Solly entre nos journées bien remplies, nos idées et nos essais. Nous voulions créer quelque chose de beau, de bon et de joyeux. Un petit moment qui rassemble et qui reste.
+            </p>
+            <p className="mt-4 text-[15px] leading-8 text-[#4C4240]">
+              Chez Solly, nous croyons que les plus beaux moments se cachent aussi dans les détails. Une jolie présentation, une douceur partagée, un sourire autour du chariot…
+            </p>
+            <p className="mt-4 text-[15px] leading-8 text-[#4C4240]">
+              À Dakar, notre équipe prépare et sert des expériences gourmandes pour accompagner vos célébrations.
+            </p>
+            <p className="mt-7 font-handwriting text-[clamp(2rem,3vw,2.7rem)] text-[#332721]">
+              Mélissa &amp; Isla ♡
+            </p>
           </div>
-          <div>
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-solly-pink">Notre histoire</p>
-            <h2 className="text-[clamp(2.3rem,3.9vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.045em]">Les petites attentions font les <span className="text-solly-pink">grands souvenirs.</span></h2>
-            <p className="mt-5 text-[15px] leading-8 text-[#555]">Chez Solly, nous croyons que les plus beaux moments se cachent aussi dans les détails. Une jolie présentation, une douceur partagée, un sourire autour du chariot…</p>
-            <p className="mt-3 text-[15px] leading-8 text-[#555]">À Dakar, notre équipe prépare et sert des expériences gourmandes pour accompagner vos célébrations.</p>
-            <p className="mt-6 font-handwriting text-[36px] text-solly-pink">Avec Amour, Mélissa</p>
+          <div className="order-2 grid grid-cols-2 items-center gap-3 sm:gap-4">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-[#F0E7DF] sm:rounded-[27px]">
+              <Image src="/images/solly-gallery/story/melissa-isla-tablier.webp" alt="Membre de l’équipe Solly en tablier jaune, préparant les mini pancakes sur le chariot" fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 45vw, 23vw" className="object-cover object-center" />
+            </div>
+            <div className="relative aspect-[3/4] translate-y-5 overflow-hidden rounded-[24px] bg-[#F0E7DF] sm:translate-y-7 sm:rounded-[27px]">
+              <Image src="/images/solly-gallery/story/melissa-isla-service.webp" alt="Préparation des mini pancakes par l’équipe Solly pendant un événement" fill sizes="(max-width: 640px) 48vw, (max-width: 1024px) 45vw, 23vw" className="object-cover object-[center_45%]" />
+            </div>
           </div>
         </div>
       </section>
