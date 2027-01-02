@@ -89,10 +89,10 @@ export function OnePageBookingForm() {
         </div>
         <div className="mt-4 flex items-baseline gap-2 pl-1">
           <span className="font-display text-[58px] font-bold leading-none tracking-[-0.05em] text-[#1D191B] sm:text-[70px]">{guests}</span>
-          <span className="text-sm font-bold text-[#766C70]">invités</span>
+          <span className="text-sm font-bold text-[#51484B]">invités</span>
         </div>
         <input aria-label="Nombre d’invités" className="mt-6 w-full accent-[#DE1B52]" type="range" min="10" max="400" step="5" value={guests} onChange={e => setFormData(prev => ({...prev, guestCount: Number(e.target.value)}))}/>
-        <div className="mt-1 flex justify-between text-[11px] font-semibold text-[#71676A]"><span>10</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+        <div className="mt-1 flex justify-between text-[11px] font-semibold text-[#51484B]"><span>10</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
 
         <div className="mt-9 flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1D191B] text-xs font-bold text-white">2</span>
@@ -101,7 +101,7 @@ export function OnePageBookingForm() {
         <div className="mt-4 flex flex-wrap gap-2">
           {carts.map(cart => <button key={cart.id} type="button" className={pill(formData.selectedExperiences.includes(cart.id))} onClick={() => selectCart(cart.id)}>{cart.label}</button>)}
         </div>
-        <p className="mt-3 text-xs text-[#81767A]">Vous pouvez sélectionner plusieurs chariots.</p>
+        <p className="mt-3 text-xs text-[#574D50]">Vous pouvez sélectionner plusieurs chariots.</p>
         <h4 className="mt-7 mb-3 text-sm font-bold">Pour quelle occasion ?</h4>
         <div className="flex flex-wrap gap-2">
           {occasions.map(label => <button key={label} type="button" className={pill(formData.eventType===label)} onClick={() => setFormData(prev=>({...prev,eventType:label}))}>{label}</button>)}
@@ -149,12 +149,12 @@ export function OnePageBookingForm() {
             <textarea rows={4} className={`${inputStyle} mt-2 resize-y`} placeholder="Thème, couleurs, déroulement ou autres envies..." value={formData.message} onChange={e => setField('message', e.target.value)}/>
           </label>
         </div>
-        <p className="mt-5 text-[13px] leading-6 text-[#70666A]">Les frais de déplacement sont payants et varient selon le lieu de l’événement. Le devis et la disponibilité sont confirmés par notre équipe.</p>
+        <p className="mt-5 text-[13px] leading-6 text-[#4D4548]">Les frais de déplacement sont payants et varient selon le lieu de l’événement. Le devis et la disponibilité sont confirmés par notre équipe.</p>
         {error && <p role="alert" className="mt-4 text-sm font-semibold text-red-700">{error}</p>}
         <button type="submit" className="mt-6 flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#198C56] px-6 text-sm font-bold text-white transition-colors hover:bg-[#126C43]">
           <MessageCircle size={19}/> Envoyer ma demande sur WhatsApp <ArrowUpRight size={17}/>
         </button>
-        <p className="mt-3 text-center text-xs leading-5 text-[#81777A]">WhatsApp s’ouvrira avec votre demande préremplie. Appuyez sur Envoyer pour la transmettre à Solly.</p>
+        <p className="mt-3 text-center text-xs leading-5 text-[#574D50]">WhatsApp s’ouvrira avec votre demande préremplie. Appuyez sur Envoyer pour la transmettre à Solly.</p>
         {readyToSend && <a className="mt-3 block text-center text-sm font-semibold text-solly-pink underline" href={makeWhatsAppUrl()} target="_blank" rel="noopener noreferrer">Ouvrir de nouveau WhatsApp</a>}
       </div>
     </form>
